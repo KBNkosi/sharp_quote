@@ -1,0 +1,10 @@
+{
+  "catalogue_type": "fictional_demo_only",
+  "items": [
+    {"sku": "DEMO-TBL-RND", "name": "Round table", "category": "tables", "variant": "round"},
+    {"sku": "DEMO-CHR-TIF-GOLD", "name": "Tiffany chair - gold", "category": "chairs", "variant": "gold"},
+    {"sku": "DEMO-CHR-TIF-WHT", "name": "Tiffany chair - white", "category": "chairs", "variant": "white"},
+    {"sku": "DEMO-TENT-ST-6X12", "name": "Stretch tent 6m x 12m", "category": "tents", "variant": "6m x 12m"},
+    {"sku": "DEMO-TENT-ST-9X12", "name": "Stretch tent 9m x 12m", "category": "tents", "variant": "9m x 12m"}
+  ]
+}

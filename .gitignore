@@ -1,0 +1,33 @@
+# Dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and operating-system files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.idea/
+.vscode/
