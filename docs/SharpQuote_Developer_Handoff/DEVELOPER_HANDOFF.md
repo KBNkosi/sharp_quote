@@ -1,15 +1,15 @@
 # SharpQuote — Developer Handoff v0.1
 **Date:** 15 November 2026  
-**Status:** Approved visual direction; implementation not started  
-**Primary references:** `SharpQuote_Product_Specification_v0.1.docx` and `assets/approved_warm_editorial_mockup.png`
+**Status:** Approved visual direction; Phase 0 complete; see [development plan](../DEVELOPMENT_PLAN.md) for current task status  
+**Primary references:** [Product specification](SharpQuote_Product_Specification.md) and [approved design reference](<assets/SharpQuote Event Quote Assistant Dashboard.png>)
 
 ## 1. Purpose and scope
 A single-page responsive tool for event equipment hire administrators in South Africa. Paste a customer enquiry (WhatsApp/email copied manually), extract event facts and equipment requests, review and correct them, prepare an editable clarification message, and export a reviewed CSV. This is a **demo MVP**, not a quotation engine, inventory system or WhatsApp integration.
 
-The mockup is a visual target, **not proof of working behaviour**. The approved aesthetic is the **warm editorial / cream-gold option** with an event-hire photograph, distinctive sweeping orange underline beneath the SharpQuote wordmark, dark brown typography, warm ivory surfaces, terracotta primary buttons, gentle borders, and a compact mobile layout.
+The mockup is a visual target, **not proof of working behaviour**. The approved aesthetic is the **high-contrast warm-editorial direction** with an event-hire photograph, distinctive sweeping orange underline beneath the SharpQuote wordmark, dark readable typography, light surfaces, terracotta primary buttons, gentle borders, and a compact mobile layout. This supersedes the earlier gold-heavy backgrounds, as specified in the [AI development rules](../AI_DEVELOPMENT_RULES.md).
 
 ## 2. Visual implementation guidance
-These are **proposed starter tokens**, not colors measured from the image. Tune visually against the supplied mockup.
+These are **historical proposed starter tokens**, not colors measured from the image. The cream/gold background suggestions below are superseded by the approved high-contrast direction; they are not the final implementation palette. Select final tokens during SQ-004 against the supplied mockup and contrast requirements.
 
 | Token | Suggested value | Use |
 |---|---|---|

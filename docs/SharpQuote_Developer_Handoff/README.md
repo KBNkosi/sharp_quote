@@ -1,16 +1,16 @@
 # SharpQuote Developer Handoff — v0.1
 
-**Approved direction:** Warm Neutral Editorial (cream/gold with orange swoosh underline and event photograph).
+**Approved direction:** High-contrast warm editorial, with light surfaces, dark readable typography, terracotta accents, an orange curved wordmark underline and event photography. This supersedes the earlier gold-heavy palette.
 
 ## Contents
-- `SharpQuote_Product_Specification_v0.1.docx` — original functional product specification.
-- `DEVELOPER_HANDOFF.md` — UI design system, responsive behavior, components, states, proposed API, CSV rules, test scenarios and local build order.
-- `assets/approved_warm_editorial_mockup.png` — approved standalone visual reference (desktop and mobile).
-- `examples/extraction_response.json` — synthetic example of structured extraction, including unresolved information.
-- `examples/sample_catalogue.json` — fictional sample catalogue.
+- [SharpQuote_Product_Specification.md](SharpQuote_Product_Specification.md) — functional product specification.
+- [DEVELOPER_HANDOFF.md](DEVELOPER_HANDOFF.md) — UI design system, responsive behavior, components, states, proposed API, CSV rules, test scenarios and local build order.
+- [Design reference](<assets/SharpQuote Event Quote Assistant Dashboard.png>) — approved standalone visual reference (desktop and mobile).
+- [Extraction response](examples/extraction_response.json) — synthetic example of structured extraction, including unresolved information.
+- [Sample catalogue](examples/sample_catalogue.json) — fictional sample catalogue.
 
 ## Starting point
-Create your own local React frontend and FastAPI backend when ready. Implement the responsive frontend against the JSON fixtures first. Keep all example data fictional. The image is a design reference, not a ready-to-use asset library or functional interface.
+The React frontend foundation and checks are implemented in `../../frontend/`; Phase 0 is complete. Follow [the development plan](../DEVELOPMENT_PLAN.md) for the next assigned task, SQ-004. Build the frontend against the JSON fixtures before adding the FastAPI backend in Phase 3. Keep all example data fictional. The image is a design reference, not a ready-to-use asset library or functional interface.
 
 ## Important distinction
 The mockup visually shows 28 November, but the customer's message omits a year. The structured fixture intentionally keeps the normalized date unconfirmed. The functional product specification takes precedence over decorative mockup shortcuts.

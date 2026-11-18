@@ -1,0 +1,5 @@
+# Keep source and documentation consistent across Windows and other platforms.
+* text=auto eol=lf
+
+# Reference artwork must remain byte-for-byte unchanged.
+*.png binary

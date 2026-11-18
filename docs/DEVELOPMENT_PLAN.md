@@ -3,7 +3,7 @@
 **Version:** 0.1  
 **Date:** 15 November 2026  
 **Status:** Phase 0 complete and approved — SQ-004 not started  
-**Source of truth:** `SharpQuote_Product_Specification_v0.1.docx` (functional scope); `DEVELOPER_HANDOFF.md` (interactions and proposed architecture); **latest approved high-contrast warm-editorial mockup** (visual direction, superseding the earlier gold-heavy palette).
+**Source of truth:** [Product specification](SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md) (functional scope); [developer handoff](SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md) (interactions and proposed architecture); [latest approved high-contrast warm-editorial mockup](<SharpQuote_Developer_Handoff/assets/SharpQuote Event Quote Assistant Dashboard.png>) (visual direction, superseding the earlier gold-heavy palette).
 
 ## 1. Objective and boundaries
 
@@ -32,7 +32,9 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 
 **Gate:** Clean install/start, lint, type-check and test; initial Git checkpoint reviewed.
 
-**Phase 0 gate evidence:** SQ-001–SQ-003 approved. Local startup verified in SQ-002; clean installation, lint, type checking, component/tooling tests and production build verified in SQ-003. Developer authorized the initial foundation commit on 2026-11-16. Commit reference: `Initialize SharpQuote foundation and development tooling` (initial commit containing this log).
+**Phase 0 gate evidence:** SQ-001–SQ-003 approved. Local startup verified in SQ-002; clean installation, lint, type checking, component/tooling tests and production build verified in SQ-003. Developer authorized the initial foundation commit on 2026-11-16. Commit reference: `537fba7` — `Initialize SharpQuote foundation and development tooling`.
+
+**Reference location (2026-11-18):** `docs/SharpQuote_Developer_Handoff/` is the canonical handoff folder. Earlier progress entries describe the reference layout at the time of approval; their mentions of a root handoff folder are historical.
 
 ### Phase 1 — Responsive interface shell
 **Goal:** Implement the latest **high-contrast** warm-editorial design with static placeholders.  
@@ -125,7 +127,7 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | 2026-11-15 | Planning baseline | Complete | Documentation only; no code/tests executed | — | Development not started |
 | 2026-11-16 | SQ-001 | Complete | Reference/workspace inspection and local tool-version checks only; no application tests, lint or build run | Developer approved plan in chat; no commit | Approved frontend/ React + TypeScript + Vite layout, npm lockfile, ESLint and Vitest/Testing Library tooling, Git hygiene and acceptance checks. Use root handoff Markdown specification; retain duplicate reference folders. SQ-002 remains Not started. |
 | 2026-11-16 | SQ-002 | Complete | `npm install` in frontend passed (0 reported vulnerabilities); `npm --prefix frontend run build` passed including TypeScript checks; `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` started; `curl.exe --fail --silent --show-error` requests to `/` and `/src/App.tsx` passed; `git check-ignore` confirmed exclusions and tracking exceptions. No automated tests or lint run (SQ-003). | Developer reviewed and approved completion in chat; no commit | React/TypeScript/Vite scaffold, minimal SharpQuote page, npm lockfile, strict TypeScript settings, root README and Git exclusions added; Git initialized on main. Initial install-path and sandbox errors resolved. No secrets, customer data or service integrations added. SQ-003 remains Not started. |
-| 2026-11-16 | SQ-003 | Complete | In frontend: `npm ci --include=dev`, `npm run lint`, `npm run typecheck`, `npm run test` (1 passed), `npm run test:tooling` (3 passed), `npm run build`, `npm audit --json` (0 findings), and `npm ls minimatch` all passed. | Developer approved completion and initial commit in chat; reference: `Initialize SharpQuote foundation and development tooling` (this initial commit also checkpoints SQ-001 and SQ-002). | ESLint 10 configured; TypeScript 5.9 retained for parser compatibility. Scoped minimatch 11.0.8 override removes the vulnerable nested copy; compatibility checks and removal conditions documented. Initial missing-executable, Windows file-lock, stale-resolution and test-cleanup issues resolved. No UI changes in SQ-003. SQ-004 remains Not started. |
+| 2026-11-16 | SQ-003 | Complete | In frontend: `npm ci --include=dev`, `npm run lint`, `npm run typecheck`, `npm run test` (1 passed), `npm run test:tooling` (3 passed), `npm run build`, `npm audit --json` (0 findings), and `npm ls minimatch` all passed. | Developer approved completion and initial commit in chat; reference: `537fba7` — `Initialize SharpQuote foundation and development tooling` (also checkpoints SQ-001 and SQ-002). | ESLint 10 configured; TypeScript 5.9 retained for parser compatibility. Scoped minimatch 11.0.8 override removes the vulnerable nested copy; compatibility checks and removal conditions documented. Initial missing-executable, Windows file-lock, stale-resolution and test-cleanup issues resolved. No UI changes in SQ-003. SQ-004 remains Not started. |
 
 ## 6. Decisions requiring approval when reached
 

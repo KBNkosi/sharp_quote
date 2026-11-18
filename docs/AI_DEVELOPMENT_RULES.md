@@ -9,10 +9,10 @@
 SharpQuote is a **demo MVP**, not a full SaaS product. It converts pasted event-hire enquiries into editable structured data, highlights missing or ambiguous information, prepares an editable clarification message, and exports **human-reviewed** CSV.
 
 Use these references in this order for their respective domains:
-1. **Product specification** — product functionality, scope and exclusions.
-2. **Developer handoff** — UI interactions, data fields and proposed technical approach.
-3. **Latest approved high-contrast warm-editorial mockup** — visual direction. It supersedes the older overly gold/cream rendering and any conflicting earlier palette guidance. Retain the event photo accent and orange curved wordmark underline.
-4. **`DEVELOPMENT_PLAN.md`** — sequence, task IDs and completion gates.
+1. **[Product specification](SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md)** — product functionality, scope and exclusions.
+2. **[Developer handoff](SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md)** — UI interactions, data fields and proposed technical approach.
+3. **[Latest approved high-contrast warm-editorial mockup](<SharpQuote_Developer_Handoff/assets/SharpQuote Event Quote Assistant Dashboard.png>)** — visual direction. It supersedes the older overly gold/cream rendering and any conflicting earlier palette guidance. Retain the event photo accent and orange curved wordmark underline.
+4. **[Development plan](DEVELOPMENT_PLAN.md)** — sequence, task IDs and completion gates.
 
 If sources conflict or a requirement is unclear, **report the conflict and request a decision**; do not silently invent a solution. Treat suggested implementation details as proposals, not authorization for extra features.
 

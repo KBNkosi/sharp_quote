@@ -4,7 +4,7 @@ A demo MVP for South African event-equipment hire administrators. The planned wo
 
 ## Current scope
 
-SQ-002 provides the React + TypeScript + Vite foundation and a minimal placeholder page. Extraction, review, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
+Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, a minimal placeholder page, linting, type checking and component/tooling tests. SQ-004 has not started. Extraction, review, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
 
 ## Requirements and local setup
 
@@ -58,11 +58,13 @@ Reassess the override when upgrading typescript-eslint. Remove it once the upstr
 
 - [AI development rules](docs/AI_DEVELOPMENT_RULES.md)
 - [Development plan](docs/DEVELOPMENT_PLAN.md)
-- [Product specification](SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md)
-- [Developer handoff](SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md)
+- [Product specification](docs/SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md)
+- [Developer handoff](docs/SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md)
 
-Existing duplicate references under `docs/SharpQuote_Developer_Handoff/` are retained. Use the root handoff folder as the working product reference.
+`docs/SharpQuote_Developer_Handoff/` is the canonical product reference folder. It contains the Markdown specification, developer handoff, design reference and fictional JSON examples.
 
 ## Git hygiene
 
 The root `.gitignore` excludes dependencies, build/test output, Python environments, logs and local environment files while allowing `.env.example`. Never put secrets in frontend environment variables: values used by frontend code may be shipped to the browser. Do not commit real customer enquiries.
+
+The root `.gitattributes` normalizes source and documentation to LF line endings and treats PNG artwork as binary.
