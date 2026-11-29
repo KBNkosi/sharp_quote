@@ -1,27 +1,88 @@
+@import "tailwindcss";
+
 :root {
-  font-family: system-ui, sans-serif;
-  color: #202020;
-  background: #ffffff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  --background: #f7f8fa;
+  --foreground: #242424;
+  --card: #ffffff;
+  --card-foreground: #242424;
+  --primary: #b74424;
+  --primary-foreground: #ffffff;
+  --primary-hover: #963719;
+  --brand-accent: #c65b35;
+  --brand-underline: #f07819;
+  --accent: #f2e9de;
+  --accent-foreground: #4d3228;
+  --muted: #eef0f3;
+  --muted-foreground: #5d626b;
+  --border: #d8dbe2;
+  --input: #7a7f87;
+  --ring: #71301d;
+  --success: #237a57;
+  --success-foreground: #ffffff;
+  --warning: #87540a;
+  --warning-foreground: #ffffff;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --radius: 0.75rem;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-underline: var(--brand-underline);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --font-sans: var(--font-ui);
+  --font-brand: var(--font-ui);
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
 }
 
-body {
-  margin: 0;
+@theme {
+  --spacing: 0.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.6;
+  --text-brand: clamp(2rem, 4vw, 2.5rem);
+  --text-brand--line-height: 1.1;
+  --text-brand--letter-spacing: -0.045em;
 }
 
-main {
-  max-width: 48rem;
-  margin-inline: auto;
-  padding: 2rem 1rem;
-  overflow-wrap: anywhere;
-}
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--background);
+  }
 
-p {
-  line-height: 1.6;
+  body {
+    @apply m-0 min-w-0 font-sans text-body text-foreground antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 4px;
+  }
 }

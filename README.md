@@ -4,7 +4,7 @@ A demo MVP for South African event-equipment hire administrators. The planned wo
 
 ## Current scope
 
-Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, a minimal placeholder page, linting, type checking and component/tooling tests. SQ-004 has not started. Extraction, review, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
+Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, a minimal placeholder page, linting, type checking and component/tooling tests. SQ-004 is in review: theme tokens, a wordmark and keyboard focus styling are implemented, and visual acceptance is still outstanding. Extraction, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
 
 ## Requirements and local setup
 
@@ -53,6 +53,20 @@ Stop the Vite development server before running `npm ci` on Windows, because a r
 `npm --prefix frontend run test:tooling` verifies the parser resolves the reviewed version, checks file-pattern matching, and exercises the parser's project-service allowlist and rejection paths. Run it alongside the standard checks whenever the lint dependencies change.
 
 Reassess the override when upgrading typescript-eslint. Remove it once the upstream dependency range and resolved lockfile use a patched minimatch release, then update/remove the override-specific version assertion, perform a clean `npm ci`, and rerun all checks and `npm audit`. The version-scoped override will not apply automatically to a newer parser release.
+
+### Dependency review — 29 November 2026
+
+`npm --prefix frontend audit --json` reports zero findings across production and development dependencies. The 18 November review recorded 12 high-severity `picomatch` entries for [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf). That finding no longer appears in the audit output. The minimatch override still passes `npm --prefix frontend run test:tooling`.
+
+Keep the development server bound to localhost. Re-run `npm audit` when dependencies change, and do not apply major-version downgrades without a compatibility review.
+
+## Styling foundation
+
+Tailwind CSS is integrated through `@tailwindcss/vite`. Semantic colour, font, spacing and radius tokens live in `frontend/src/index.css`; use utilities such as `bg-background`, `text-foreground`, `bg-primary` and `text-primary-foreground` instead of repeating colour literals.
+
+The primary action colour is `#B74424`, darkened from the proposed brand accent `#C65B35` to support white text. Orange `#F07819` is reserved for the decorative wordmark underline. Typography uses local system fonts and makes no external font requests.
+
+`frontend/src/components/BrandWordmark.tsx` owns the accessible text and decorative SVG underline. Global `:focus-visible` styles and the skip-to-content link provide keyboard access to the main content. Header, hero, photography and workflow panels are separate later tasks.
 
 ## References
 

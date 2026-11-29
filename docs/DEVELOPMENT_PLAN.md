@@ -2,7 +2,7 @@
 
 **Version:** 0.1  
 **Date:** 15 November 2026  
-**Status:** Phase 0 complete and approved — SQ-004 not started  
+**Status:** Phase 0 complete and approved — SQ-004 in review  
 **Source of truth:** [Product specification](SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md) (functional scope); [developer handoff](SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md) (interactions and proposed architecture); [latest approved high-contrast warm-editorial mockup](<SharpQuote_Developer_Handoff/assets/SharpQuote Event Quote Assistant Dashboard.png>) (visual direction, superseding the earlier gold-heavy palette).
 
 ## 1. Objective and boundaries
@@ -43,7 +43,7 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 
 | ID | Task | Acceptance evidence | Status |
 |---|---|---|---|
-| SQ-004 | Create theme tokens, typography, accessible focus styles and brand wordmark with orange curved underline | Visual inspection; readable text and control contrast | Not started |
+| SQ-004 | Create theme tokens, typography, accessible focus styles and brand wordmark with orange curved underline | Visual inspection; readable text and control contrast | Review |
 | SQ-005 | Implement header, hero and event-photo accent with a properly licensed/original image | Desktop layout matches selected direction without copying mockup as background | Not started |
 | SQ-006 | Implement enquiry, review and clarification sections with static fictional content | Sections present; semantic headings and controls | Not started |
 | SQ-007 | Make layout responsive at 1440, 834, 390 and 320px | No horizontal page overflow; touch targets usable; mobile sections accessible | Not started |
@@ -128,6 +128,7 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | 2026-11-16 | SQ-001 | Complete | Reference/workspace inspection and local tool-version checks only; no application tests, lint or build run | Developer approved plan in chat; no commit | Approved frontend/ React + TypeScript + Vite layout, npm lockfile, ESLint and Vitest/Testing Library tooling, Git hygiene and acceptance checks. Use root handoff Markdown specification; retain duplicate reference folders. SQ-002 remains Not started. |
 | 2026-11-16 | SQ-002 | Complete | `npm install` in frontend passed (0 reported vulnerabilities); `npm --prefix frontend run build` passed including TypeScript checks; `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` started; `curl.exe --fail --silent --show-error` requests to `/` and `/src/App.tsx` passed; `git check-ignore` confirmed exclusions and tracking exceptions. No automated tests or lint run (SQ-003). | Developer reviewed and approved completion in chat; no commit | React/TypeScript/Vite scaffold, minimal SharpQuote page, npm lockfile, strict TypeScript settings, root README and Git exclusions added; Git initialized on main. Initial install-path and sandbox errors resolved. No secrets, customer data or service integrations added. SQ-003 remains Not started. |
 | 2026-11-16 | SQ-003 | Complete | In frontend: `npm ci --include=dev`, `npm run lint`, `npm run typecheck`, `npm run test` (1 passed), `npm run test:tooling` (3 passed), `npm run build`, `npm audit --json` (0 findings), and `npm ls minimatch` all passed. | Developer approved completion and initial commit in chat; reference: `537fba7` — `Initialize SharpQuote foundation and development tooling` (also checkpoints SQ-001 and SQ-002). | ESLint 10 configured; TypeScript 5.9 retained for parser compatibility. Scoped minimatch 11.0.8 override removes the vulnerable nested copy; compatibility checks and removal conditions documented. Initial missing-executable, Windows file-lock, stale-resolution and test-cleanup issues resolved. No UI changes in SQ-003. SQ-004 remains Not started. |
+| 2026-11-29 | SQ-004 | Review | From the repo root: `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run test` (2 passed), `npm --prefix frontend run test:tooling` (3 passed), and `npm --prefix frontend audit --json` (0 findings). Production build and visual or keyboard inspection were not run. | Developer requested the status update and commit in chat. Visual acceptance is still outstanding, so the task stays in Review. | Theme tokens, system-font typography, focus-visible styles, skip link and brand wordmark are in the frontend. Tailwind CSS is added through `@tailwindcss/vite`. Header, hero, photography and workflow panels remain SQ-005 onward. |
 
 ## 6. Decisions requiring approval when reached
 

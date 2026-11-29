@@ -13,4 +13,15 @@ describe('App', () => {
       }),
     ).toBeInTheDocument()
   })
+
+  it('provides a skip link to the focusable main content', () => {
+    render(<App />)
+
+    const skipLink = screen.getByRole('link', { name: 'Skip to content' })
+    const main = screen.getByRole('main')
+
+    expect(skipLink).toHaveAttribute('href', `#${main.id}`)
+    expect(main.id).not.toBe('')
+    expect(main).toHaveAttribute('tabindex', '-1')
+  })
 })
