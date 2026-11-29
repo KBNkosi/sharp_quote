@@ -11,17 +11,17 @@
 
 *Updated by the AI at READY FOR DEVELOPER TESTING, BLOCKED and VERIFIED, and after an authorized commit.*
 
-- **Last VERIFIED:** SQ-004 — developer confirmed hands-on verification and acceptance on 2026-11-29. Phase 0 remains complete.
-- **Current task:** SQ-004 — VERIFIED; styling foundation accepted as implemented, including system-font typography and the skip link.
-- **Next action:** Propose SQ-005 (header, hero and event-photo accent) when the developer authorizes further work; SQ-005 remains NOT STARTED.
+- **Last VERIFIED:** SQ-005 — developer accepted the implementation after visual review on 2026-11-29. Phase 0 remains complete.
+- **Current task:** SQ-005 — VERIFIED on branch `sq-005-header-hero`. Header, hero and local original event photograph are implemented without a demo badge. Accepted layout uses square outer panel corners, a curved inner photo edge and a 160px desktop photo. The existing skip link is unchanged.
+- **Next action:** Propose SQ-006 when the developer authorizes further work. SQ-006 remains NOT STARTED.
 - **Dependency status:** The latest recorded full audit on 2026-11-29 reported zero findings, superseding the earlier Picomatch finding. No audit was rerun for this documentation update.
-- **Commit:** SQ-004 implementation is included in `22ea52b` — `Record the styling foundation as in review.` Developer authorized committing the acceptance and workflow documentation on 2026-11-29; see Git history for `Update development workflow and verify SQ-004`.
+- **Commit:** SQ-004 implementation: `22ea52b`; acceptance and workflow documentation: `672d31b` (pushed). Developer authorized committing and pushing SQ-005; see Git history for `Implement SQ-005 header, hero and event photo`.
 
 Do not restart SQ-004 or repeat previously completed verification solely because the development documentation has been updated.
 
 Inspect the relevant implementation and existing evidence before reconciling the task status.
 
-Do not begin SQ-005 until SQ-004 has been accepted and the developer authorizes further work.
+Do not begin SQ-006 until SQ-005 has been accepted and the developer authorizes further work.
 
 
 ## 1. Objective and boundaries
@@ -69,7 +69,7 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | ID | Level | Task | Acceptance evidence | Status |
 |---|---|---|---|---|
 | SQ-004 | 1 | Theme tokens, typography, focus styles, brand wordmark with curved orange underline. Needs D-1. | Semantic theme tokens centralized; Tailwind styling applied correctly; primary button colour supports WCAG AA contrast with white text; focus styling defined and visible on affected interactive elements where present; wordmark follows the approved mockup; font configuration does not require external font requests. Verify only the styling foundation and affected elements. | VERIFIED |
-| SQ-005 | 2 | Header, hero and event-photo accent. Needs D-2. | Desktop layout follows the approved visual direction; photo is licensed or original and stored locally; mockup image is not used as a background. | NOT STARTED |
+| SQ-005 | 2 | Header, hero and event-photo accent. Needs D-2. | Desktop layout follows the approved visual direction; photo is licensed or original and stored locally; mockup image is not used as a background. | VERIFIED |
 | SQ-006 | 2 | Enquiry, review and clarification sections with static fictional content | Required sections present; semantic headings and labelled controls; layout follows the approved visual direction. | NOT STARTED |
 | SQ-007 | 2 | Responsive layout at 1440, 834, 390 and 320 px | No horizontal page overflow; touch targets usable; mobile sections reachable. This task owns responsive layout verification across the specified widths. | NOT STARTED |
 | SQ-008 | 2 | Component tests and keyboard/focus verification for the completed shell | Relevant component tests pass; existing interactive controls are reachable by keyboard with visible focus. Reuse applicable existing test evidence where unchanged. Full accessibility audit remains assigned to SQ-029. | NOT STARTED |
@@ -202,7 +202,15 @@ Keep progress records proportional to the task. Minor changes do not require len
 | Date to confirm | SQ-004 | READY FOR DEVELOPER TESTING | Reported: 2 component tests and 3 tooling compatibility tests passed; ESLint, TypeScript, production build and Git whitespace checks passed; browser viewport, keyboard, contrast and external-resource checks completed. Production-only dependency audit reported zero findings. | Developer acceptance pending; no commit reported | Tailwind styling foundation, semantic tokens, brand wordmark and skip link implemented. Primary colour changed to #B74424. Existing Picomatch advisory reported. Verification exceeded the expected scope for a Level 1 task. Reconcile D-1, explain the skip link and advisory, and provide developer testing instructions. Evidence and workspace state require confirmation. |
 | 2026-11-29 | Plan v0.3 / Rules v0.5 | — | Documentation only; no application checks run | — | Corrected section references, verification boundaries, task acceptance criteria, progress tracking and commit sequencing. Existing development phases and task IDs retained. |
 | 2026-11-29 | SQ-004 acceptance | VERIFIED | Developer confirmed the task had already been verified. Existing automated evidence retained; documentation diff checked only, with no application checks rerun. | Developer explicitly accepted in chat; implementation commit `22ea52b`. Documentation commit authorized in chat; see Git history for `Update development workflow and verify SQ-004`. | Supersedes earlier pending-review and reconciliation notes for SQ-004. Styling foundation accepted as implemented, including system fonts and the skip link. Latest recorded full audit reports zero findings. SQ-005 remains NOT STARTED. |
+| 2026-11-29 | SQ-005 | READY FOR DEVELOPER TESTING | `npm --prefix frontend run lint` and `npm --prefix frontend run typecheck` passed. Initial `npm --prefix frontend run test -- src/App.test.tsx` timed out starting a worker; no tests ran. Retry with `--maxWorkers=1` passed all 3 component tests. `git diff --check` passed. Generated source image inspected; browser checks, production build and audits not run. | Detailed implementation and original AI-generated image approved in chat; developer visual acceptance pending. Commit: Pending authorization. | Added AppHeader, IntroHero and local event-hire.png; composed the desktop photo panel and basic small-screen stacking using existing Tailwind tokens. No demo badge or new dependencies. Existing skip link unchanged. Image-generation mode and exact prompt recorded in README. Workflow panels remain SQ-006; detailed responsive verification remains SQ-007. |
 
+### SQ-005 visual revision — 29 November 2026
+
+Developer requested square edges and a narrower event photograph. Removed rounding from the outer panel and photo; reduced desktop photo width and matching content offset from 240px to 160px in `frontend/src/App.tsx`. `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck` and `git diff --check` passed. Component tests were not repeated for this styling-only revision. Status: READY FOR DEVELOPER TESTING; visual acceptance pending.
+
+Developer clarified that only the outer panel should have square corners. Restored the photo's curved inner edge while retaining its 160px width and the square outer panel. This follow-up changes one Tailwind class; diff inspection and `git diff --check` passed. Application checks were not repeated. Visual acceptance remains pending.
+
+Developer accepted the final SQ-005 implementation on 29 November 2026 and explicitly authorized commit and push. Status: VERIFIED. This acceptance supersedes the pending-review notes above. Existing passing checks were retained; no application checks were repeated for acceptance. Commit title: `Implement SQ-005 header, hero and event photo`; see Git history for its reference. SQ-006 remains NOT STARTED.
 
 ## 6. Decisions requiring approval when reached
 

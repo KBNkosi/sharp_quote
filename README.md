@@ -4,7 +4,7 @@ A demo MVP for South African event-equipment hire administrators. The planned wo
 
 ## Current scope
 
-Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, a minimal placeholder page, linting, type checking and component/tooling tests. SQ-004 is VERIFIED: the developer confirmed verification and acceptance of the theme tokens, wordmark and keyboard focus styling on 29 November 2026. SQ-005 (header, hero and event-photo accent) is next and has not started. Extraction, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
+Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, linting, type checking and component/tooling tests. SQ-004 and SQ-005 are VERIFIED following developer acceptance on 29 November 2026. The interface includes the styling foundation, product header, introductory hero and local decorative event photograph. The outer panel has square corners; the 160px desktop photo retains a curved inner edge. There is no demo badge. SQ-006 (workflow sections) is next and has not started. Extraction, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
 
 ## Requirements and local setup
 
@@ -66,7 +66,15 @@ Tailwind CSS is integrated through `@tailwindcss/vite`. Semantic colour, font, s
 
 The primary action colour is `#B74424`, darkened from the proposed brand accent `#C65B35` to support white text. Orange `#F07819` is reserved for the decorative wordmark underline. Typography uses local system fonts and makes no external font requests.
 
-`frontend/src/components/BrandWordmark.tsx` owns the accessible text and decorative SVG underline. Global `:focus-visible` styles and the skip-to-content link provide keyboard access to the main content. Header, hero, photography and workflow panels are separate later tasks.
+`frontend/src/components/BrandWordmark.tsx` owns the accessible text and decorative SVG underline. Global `:focus-visible` styles and the existing skip-to-content link provide keyboard access to the main content. `AppHeader.tsx` presents the wordmark and product description; `IntroHero.tsx` contains the page's main heading and supporting text. Workflow panels remain SQ-006.
+
+### Event photograph (SQ-005)
+
+`frontend/src/assets/event-hire.png` is an original AI-generated image created with the built-in image-generation tool on 29 November 2026. It is stored locally, rendered as a decorative image with empty alternative text and hidden on smaller screens. The supplied interface mockup was not used as the photo asset. No external image service or runtime request is required.
+
+Generation prompt:
+
+> Use case: photorealistic-natural. Asset type: local decorative portrait photograph for SharpQuote, an event-equipment hire application. Create an original realistic editorial photograph of an outdoor event setup on a green lawn: a white stretch tent above round tables in white linen, gold Tiffany-style chairs, simple white flowers and warm string lights, leafy trees in background. Portrait composition intended for cropping into a narrow left-side panel; keep recognizable tent canopy, a table and chairs through the central vertical area. Natural late-afternoon light, refined but believable event hire setup. Photograph only, no interface, no text, logos, watermarks or identifiable people.
 
 ## References
 
