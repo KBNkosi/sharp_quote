@@ -1,9 +1,9 @@
-# SharpQuote — Incremental Development Plan
+# SharpQuote — Milestone Development Plan
 
 
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 29 November 2026
-**Conduct and testing rules:** `AI_DEVELOPMENT_RULES.md` (v0.5). This plan does not restate them.
+**Conduct and testing rules:** `AI_DEVELOPMENT_RULES.md` (v0.6). This plan does not restate them.
 **Source of truth:** [Product specification](SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md) (functional scope); [developer handoff](SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md) (interactions and proposed architecture); [latest approved high-contrast warm-editorial mockup](<SharpQuote_Developer_Handoff/assets/SharpQuote Event Quote Assistant Dashboard.png>) (visual direction, superseding the earlier gold-heavy palette).
 
 
@@ -12,16 +12,17 @@
 *Updated by the AI at READY FOR DEVELOPER TESTING, BLOCKED and VERIFIED, and after an authorized commit.*
 
 - **Last VERIFIED:** SQ-005 — developer accepted the implementation after visual review on 2026-11-29. Phase 0 remains complete.
-- **Current task:** SQ-005 — VERIFIED on branch `sq-005-header-hero`. Header, hero and local original event photograph are implemented without a demo badge. Accepted layout uses square outer panel corners, a curved inner photo edge and a 160px desktop photo. The existing skip link is unchanged.
-- **Next action:** Propose SQ-006 when the developer authorizes further work. SQ-006 remains NOT STARTED.
+- **Current state:** SQ-005 is VERIFIED and merged into `main`; its task branch has been deleted locally and remotely. The accepted layout has no demo badge, square outer panel corners, a curved inner photo edge and a 160px desktop photo. The existing skip link is unchanged.
+- **Next deliverable:** M-01 — Complete working local enquiry workflow (SQ-006–SQ-015). NOT STARTED; expanded implementation approval is pending.
+- **Next action:** Review the consolidated milestone scope, then agree the file-by-file M-01 implementation proposal, decisions, dependencies and required checks before coding. The earlier static-only SQ-006 proposal is superseded and was not implemented.
 - **Dependency status:** The latest recorded full audit on 2026-11-29 reported zero findings, superseding the earlier Picomatch finding. No audit was rerun for this documentation update.
-- **Commit:** SQ-004 implementation: `22ea52b`; acceptance and workflow documentation: `672d31b` (pushed). Developer authorized committing and pushing SQ-005; see Git history for `Implement SQ-005 header, hero and event photo`.
+- **Commit:** SQ-004 implementation: `22ea52b`; acceptance and workflow documentation: `672d31b`; SQ-005 implementation: `d26bad0` (merged and pushed to `main`). Milestone-plan documentation changes are uncommitted.
 
 Do not restart SQ-004 or repeat previously completed verification solely because the development documentation has been updated.
 
 Inspect the relevant implementation and existing evidence before reconciling the task status.
 
-Do not begin SQ-006 until SQ-005 has been accepted and the developer authorizes further work.
+Updating this plan does not authorize implementing M-01. Once a milestone is approved, complete its included work without requiring approval after each SQ checklist item.
 
 
 ## 1. Objective and boundaries
@@ -30,7 +31,66 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 
 **Out of scope:** WhatsApp integration, automatic messaging, live inventory/pricing, invoices or final quotations, payments, authentication, database, CRM, multi-tenant SaaS, Google Sheets integration and deployment automation. No production customer data in demo fixtures.
 
-**Process:** Implement one numbered task at a time. AI proposes a plan; developer approves; AI writes tests and code; developer inspects the diff and actual test results; only then commit. Never mark a task complete merely because code was generated.
+**Process:** Deliver one approved milestone at a time. Before implementation, the AI explains the full outcome, affected files, functionality, meaningful decisions, dependencies and required checks. After approval, it completes the included SQ checklist items and relevant verification without stopping for approval between them. The developer reviews the working outcome once; fixes and retesting follow as necessary. Acceptance, commit, push and merge authorization remain separate. Never mark a milestone VERIFIED merely because code was generated.
+
+## Delivery milestones
+
+The milestones below are the units of planning, implementation and developer acceptance. Existing SQ IDs remain as internal requirement and progress references; they are not individual approval gates within an approved milestone. SQ-001–SQ-005 retain their completed history.
+
+| Milestone | Included work | Reviewable outcome | Verification level | Status |
+|---|---|---|---|---|
+| M-01 — Working local workflow | SQ-006–SQ-015 | A complete responsive interface: load a fictional sample, obtain explicitly simulated results, edit details/items, resolve or retain uncertainty, review, edit/copy clarification, export safe reviewed CSV and reset. | 4 — integrated workflow | NOT STARTED |
+| M-02 — Live extraction | SQ-016–SQ-021 | The existing interface processes enquiries through a validated FastAPI extraction API using an approved AI provider, with recoverable failures and server-side secrets. | 4 — frontend/API integration | NOT STARTED |
+| M-03 — Catalogue matching | SQ-022–SQ-025 | A fictional catalogue supplies matching suggestions; the user confirms or corrects ambiguous matches and the reviewed export uses the chosen values. | 3 — data and matching | NOT STARTED |
+| M-04 — Demo readiness | SQ-026–SQ-029 | Integrated regression, responsive/accessibility and security review completed; known limitations documented; fictional scenarios and a 60–90-second walkthrough ready. | 4 — milestone/release | NOT STARTED |
+
+### M-01 — Complete working local enquiry workflow
+
+**Scope:** Build the three workflow sections directly as a functioning local experience. Static intermediate layouts may be used during implementation but are not a separate delivery or developer approval gate. Retain the accepted SQ-005 branding, photo treatment and square outer panel; do not reintroduce the demo badge.
+
+**Acceptance:**
+- The enquiry input accepts edits, validates empty/oversized input and preserves entered text on errors.
+- Clearly identified sample mode produces deterministic results only for supported fictional samples. Do not return the same canned result for an unrelated message or imply that live AI extraction occurred. Unsupported input receives an honest recoverable explanation.
+- Results appear only after an explicit sample/extract action. Loading, success and error states are distinguishable; failure permits retry without losing input.
+- Event details and equipment rows are editable while preserving the original enquiry wording. Unknown values remain missing; blank is distinct from zero.
+- The Fourways sample retains 50 Tiffany chairs and 5 round tables; the tent's quantity/size, chair style, date year and guest count remain unresolved unless explicitly confirmed by the user.
+- Warnings explain uncertainty. Explicit review is required for export, and subsequent edits to extracted values invalidate review. Unresolved values may remain blank and clearly flagged in a reviewed export.
+- Clarification text is editable and copy-only. Clipboard success/failure is reported honestly; no customer message is sent.
+- CSV contains one row per requested item with repeated event metadata and edited values; tests cover commas, quotes, newlines, missing values, review gating and formula injection, including leading whitespace.
+- Reset asks before discarding entered or edited data. No session storage or database is introduced.
+- The complete workflow is usable at 1440, 834, 390 and 320px, without page-level horizontal overflow. Labels, keyboard access, visible focus and usable touch targets are present.
+
+**Required verification to include in the implementation proposal:** lint/type checks; targeted component and workflow/CSV tests; browser-level happy and failure paths on desktop and mobile; visual checks at the specified widths and keyboard verification of affected controls. Reuse unchanged evidence and avoid repeating checks per SQ item. Browser-test tooling, input limits and CSV generation location must be agreed before implementation. No live API, provider credentials, pricing or stock claims are in this milestone.
+
+**Developer review:** Demonstrate sample → extract → correct → review → copy/export, then change an extracted value and verify export requires review again. Try an empty enquiry, an unsupported enquiry and a cancelled reset.
+
+### M-02 — Validated live extraction
+
+**Scope and acceptance:** Complete SQ-016–SQ-021 as one integrated delivery: FastAPI and Pydantic contracts, approved provider adapter with server-side credentials, date/reference-date handling, frontend integration, timeout/retry and adversarial/malformed-response tests. Missing facts must remain missing; model output must validate before display. Failures preserve the original enquiry and never fabricate success. Keep any retained sample mode explicitly distinguishable from live extraction.
+
+**Decision gate:** Agree provider/model, budget, backend dependencies, input limits, timeout/abuse controls and API configuration before implementation. No public deployment is included.
+
+**Verification and review:** Targeted schema, extraction, invalid-model-output and prompt-injection tests; integrated success/error browser checks; relevant frontend/backend checks. Developer tries fictional enquiries and verifies uncertainty and recovery. Exact commands and tooling are specified in the implementation proposal.
+
+### M-03 — Catalogue matching
+
+**Scope and acceptance:** Complete SQ-022–SQ-025 together. Validate a fictional catalogue, expose its read path, show `matched`, `needs_confirmation` and `unmatched` states, allow human correction/confirmation, invalidate review when extracted values change and export the final reviewed choices. Do not invent a SKU, price or stock availability; uncertain Tiffany variants and tent dimensions remain unresolved.
+
+**Verification and review:** Targeted catalogue, ambiguity and correction/export regression tests plus relevant frontend/backend checks. Developer verifies a clear match, an ambiguous match and an unmatched item. No real inventory integration is included.
+
+### M-04 — QA, security and demonstration readiness
+
+**Scope and acceptance:** Complete SQ-026–SQ-029 together: integrated regression and browser coverage, responsive/keyboard/accessibility review, dependency and API/security review, 3–5 fictional enquiry scenarios and an accurate 60–90-second walkthrough. Fix blocking defects and document accepted limitations and non-blocking findings. No unverified time-saving claims, live-pricing claims or production-readiness claims.
+
+**Verification and review:** Run the release-relevant checks once on the integrated product, including production build and security/dependency checks. The developer signs off on the working demonstration and documented limitations. Hosting, public deployment and use of real customer data require a separate approved scope.
+
+### Approval and change boundaries
+
+- One detailed implementation proposal and one branch per milestone; the file list may include ordinary supporting files justified by the approved scope. Significant unexpected additions must be explained before proceeding.
+- Internal SQ checklist items may be implemented and checked in a sensible dependency order without additional approval. Give progress updates and keep the log current.
+- Seek a decision for new scope, unapproved dependencies, provider/cost choices, unresolved product conflicts, material security risks or changes to agreed acceptance criteria. Do not interrupt for routine implementation details.
+- Stop at READY FOR DEVELOPER TESTING when the whole milestone's agreed outcome and checks are ready. Developer acceptance sets VERIFIED; committing/pushing/merging remains separately authorized.
+- The phase/task tables below preserve requirement ownership and history. Milestone scope above governs the size of the delivery; all existing acceptance requirements remain applicable.
 
 ## 2. Status conventions
 - **Level (1–4):** The expected verification scope defined in Rules Section 5. Agree on the specific REQUIRED checks before implementation. The level is not permission to execute every available check.
@@ -72,7 +132,7 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | SQ-005 | 2 | Header, hero and event-photo accent. Needs D-2. | Desktop layout follows the approved visual direction; photo is licensed or original and stored locally; mockup image is not used as a background. | VERIFIED |
 | SQ-006 | 2 | Enquiry, review and clarification sections with static fictional content | Required sections present; semantic headings and labelled controls; layout follows the approved visual direction. | NOT STARTED |
 | SQ-007 | 2 | Responsive layout at 1440, 834, 390 and 320 px | No horizontal page overflow; touch targets usable; mobile sections reachable. This task owns responsive layout verification across the specified widths. | NOT STARTED |
-| SQ-008 | 2 | Component tests and keyboard/focus verification for the completed shell | Relevant component tests pass; existing interactive controls are reachable by keyboard with visible focus. Reuse applicable existing test evidence where unchanged. Full accessibility audit remains assigned to SQ-029. | NOT STARTED |
+| SQ-008 | 2 | Component tests and keyboard/focus verification for the completed shell | Relevant component tests pass; existing interactive controls are reachable by keyboard with visible focus. Reuse applicable existing test evidence where unchanged. Full accessibility audit remains assigned to SQ-026. | NOT STARTED |
 
 
 **Gate:** Screenshot comparison against **revised high-contrast** reference. Do not revert to all-gold surfaces. The mockup is a design reference, not a code asset.
@@ -92,15 +152,7 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | SQ-015 | Add browser-level happy-path and failure-path tests | Paste → fixture → edit → review → copy/export passes on desktop and mobile | Not started |
 
 
-**Gate:** Developer reviews the completed responsive interface shell against the latest approved high-contrast mockup.
-
-Confirm that the required sections, visual hierarchy, branding, responsive behaviour and basic keyboard accessibility have been demonstrated.
-
-Reuse valid verification evidence from SQ-004 to SQ-008. Do not repeat previously passing checks unless subsequent changes create a relevant regression risk.
-
-Do not revert to all-gold surfaces. The mockup is a design reference, not a code asset.
-
-The full accessibility audit, comprehensive regression suite and release-level security review remain assigned to Phase 5.
+**Gate (included in M-01 review):** Demonstrate the entire local sample workflow with fictional data, including editing, uncertainty, explicit review, copy and safe CSV export. Preserve unresolved sample values and avoid invented facts. Reuse valid SQ-004–SQ-015 evidence. Phase 1 and Phase 2 are delivered together through M-01; the full release-level audit remains in M-04.
 
 ### Phase 3 — Validated extraction backend
 **Goal:** Introduce a narrow, secure extraction API and integrate it with the existing workflow.  
@@ -145,7 +197,7 @@ The full accessibility audit, comprehensive regression suite and release-level s
 **Gate:** Developer signs off on tested behaviour, security checks, demo claims and known limitations. Production deployment, if later desired, needs a separate privacy/hosting/security review.
 
 
-## 4. Definition of done (each task)
+## 4. Definition of done (each delivery milestone)
 
 The definition of `VERIFIED` is governed by Rules Section 12.
 
@@ -211,6 +263,10 @@ Developer requested square edges and a narrower event photograph. Removed roundi
 Developer clarified that only the outer panel should have square corners. Restored the photo's curved inner edge while retaining its 160px width and the square outer panel. This follow-up changes one Tailwind class; diff inspection and `git diff --check` passed. Application checks were not repeated. Visual acceptance remains pending.
 
 Developer accepted the final SQ-005 implementation on 29 November 2026 and explicitly authorized commit and push. Status: VERIFIED. This acceptance supersedes the pending-review notes above. Existing passing checks were retained; no application checks were repeated for acceptance. Commit title: `Implement SQ-005 header, hero and event photo`; see Git history for its reference. SQ-006 remains NOT STARTED.
+
+### Milestone planning revision — 29 November 2026
+
+Developer requested larger deliveries because individual task approvals were limiting progress. Consolidated remaining SQ-006–SQ-029 into M-01–M-04; retained the existing SQ requirements and completed history. Aligned Rules v0.6 to milestone-sized work, one approval/review cycle per delivery and continued autonomy within approved scope. Corrected the stale SQ-005 branch/merge state and misplaced Phase 2 gate/accessibility-task reference. Documentation only; implementation of M-01 has not been authorized. Diff and reference consistency checks only; no application tests run for this revision.
 
 ## 6. Decisions requiring approval when reached
 

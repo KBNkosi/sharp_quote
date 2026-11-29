@@ -1,8 +1,8 @@
 # SharpQuote — AI Development Rules
 
-**Version:** 0.5 (replaces 0.4)
+**Version:** 0.6 (replaces 0.5)
 **Applies to:** AI-assisted development in the local IDE
-**Operating model:** Developer-directed, incremental implementation. The AI explains, the developer approves, the AI implements the smallest coherent change, the developer tests by hand and accepts.
+**Operating model:** Developer-directed milestone delivery. The AI explains the complete deliverable, the developer approves, the AI implements and verifies the included work, then the developer tests and accepts the outcome.
 **Authority:** The developer controls scope, significant decisions, acceptance, commits, pushes and deployment.
 
 This document owns **how work is done** (conduct, decisions, testing, reporting). `DEVELOPMENT_PLAN.md` owns **what work is done** (tasks, order, levels, acceptance criteria, status, progress log).
@@ -35,7 +35,7 @@ Each reference answers a different question. They are not a ranking.
 - Developer instructions do not override Section 8 (Security and privacy invariants) or Section 9 (Domain correctness).
 - If an instruction conflicts with these invariants, explain the conflict and propose a safe alternative before proceeding.
 - Approval to implement a task does not constitute acceptance of the completed implementation.
-- Approval of one task does not authorize subsequent tasks, additional functionality, commits, pushes or deployment.
+- Approval of a milestone authorizes its included SQ checklist items. It does not authorize later milestones, additional functionality, commits, pushes or deployment.
 
 
 ---
@@ -44,7 +44,7 @@ Each reference answers a different question. They are not a ranking.
 
 The developer is not a passive approver. The AI must help the developer understand what is being built, why, how it works and how to evaluate it. The developer does not need to write every line of code.
 
-### Before each task
+### Before each delivery milestone (or separately assigned task)
 Give a brief, plain-language proposal:
 
 - **Task and outcome:** what the user will see or what the system will do.
@@ -60,8 +60,8 @@ Wait for approval before editing, unless immediate implementation was explicitly
 **Fast path for Level 1 tasks** (docs, tokens, small CSS or config): a proposal of five lines or fewer (task, change, files, required check, how I will test) is enough. Approval is still required.
 
 ### During implementation
-- Work on one task ID at a time. Inspect only relevant existing files and references.
-- Make the smallest coherent change. Do not start later tasks or unrelated refactors.
+- Work on one approved delivery milestone at a time. Its included SQ IDs are internal checklist items, not separate approval gates. Inspect relevant existing files and references.
+- Complete the approved working outcome without stopping for approval after each component or SQ item. Keep individual changes focused; do not start later milestones or unrelated refactors.
 - Explain and ask before adding unrequested functionality, even good practice (for example a skip link). Separate required work from optional improvements.
 - Explain significant unexpected decisions before proceeding. Do not interrupt for routine details.
 - Do not install new direct dependencies, run destructive commands (including `git reset --hard`, `git clean`, file deletion), change secrets, commit, push, merge or deploy without authorization. Dependencies already approved within an approved task need no re-approval.
@@ -91,9 +91,9 @@ Do not quietly turn optional improvements into task requirements. Record approve
 
 ## 4. Task size, branches and rejected work
 
-**Task size.** A task is one coherent change with one main behaviour that the developer can review and test in a single sitting. If a proposal needs more than one distinct behaviour, or the diff would be hard to review, the AI proposes splitting the task before starting. Splits are recorded in the plan.
+**Delivery size.** A milestone is a complete, demonstrable product outcome and may include multiple behaviours, components and SQ checklist items. Plan and review the whole outcome once. Do not split it solely because it spans several files or behaviours. Split or revise it only when a concrete dependency, unresolved decision or review risk warrants developer agreement; record the change in the plan. Use focused internal implementation steps and tests without treating them as new approval gates.
 
-**Branches.** Each task is done on its own branch, named `sq-<id>-<short-name>` (for example `sq-004-theme-tokens`). The AI proposes the name; the developer creates the branch or authorizes the AI to.
+**Branches.** Each milestone is done on its own branch, named `m-<id>-<short-name>` (for example `m-01-local-workflow`). Separately assigned tasks may use `sq-<id>-<short-name>`. The AI proposes the name; the developer creates the branch or authorizes the AI to.
 
 **Rejected or failed work (CHANGES REQUESTED)**
 1. Small problem: the AI proposes a focused fix, reruns only the affected checks and asks for retesting.
@@ -106,7 +106,7 @@ Do not quietly turn optional improvements into task requirements. Record approve
 
 Test what changed and what could reasonably break.
 
-Every task in the development plan has a verification Level (1–4). The level establishes the expected verification scope, not a mandatory checklist of every available check.
+Every delivery milestone has a verification Level (1–4); legacy SQ levels describe internal work only. Agree verification for the integrated milestone once and do not repeat it after each checklist item. The level establishes the expected verification scope, not a mandatory checklist of every available check.
 
 The task's acceptance criteria determine which checks are necessary.
 
@@ -223,7 +223,7 @@ The task becomes `VERIFIED` only after explicit developer acceptance.
 
 A verified task may remain uncommitted until the developer authorizes the commit.
 
-Do not start another task, commit, push, merge or deploy without authorization.
+Do not start another milestone, commit, push, merge or deploy without authorization. Continue included SQ items autonomously within an approved milestone.
 
 
 ---
@@ -305,7 +305,7 @@ Keep minor tasks short. No lengthy audit tables for them. Do not ask for accepta
 
 ## 11. Session continuity and follow-ups
 
-- At the start of a session the AI reads this document, the "Current state" section and the current task in `DEVELOPMENT_PLAN.md`, and only the relevant product and handoff sections.
+- At the start of a session the AI reads this document, the "Current state" section and the current milestone (including its SQ checklist items) in `DEVELOPMENT_PLAN.md`, and only the relevant product and handoff sections.
 - When a task reaches `READY FOR DEVELOPER TESTING`, `BLOCKED` or `VERIFIED`, the AI updates the plan's status fields, "Current state" and progress log.
 - The AI may edit status fields, current state and the log. It may not change scope, levels, acceptance criteria or decisions without developer approval, and may not set `VERIFIED` without explicit acceptance.
 - Approved follow-up ideas go in the plan's "Approved follow-ups (not scheduled)" list.
@@ -348,16 +348,18 @@ If the task has been verified but not committed, record the commit as `Pending a
 
 Documentation-only tasks or tasks that do not produce repository changes may be recorded as `Not applicable`.
 
-Do not commit, push, merge, deploy or begin the next task without authorization.
+Do not commit, push, merge, deploy or begin the next milestone without authorization. Included SQ checklist items require no separate approval once the milestone is authorized.
 ---
 
 ## 13. Starter instruction for an IDE session
 
-> Read `AI_DEVELOPMENT_RULES.md`, the "Current state" and the current task in `DEVELOPMENT_PLAN.md`, and only the relevant product/handoff sections. Current task: **SQ-___**. Before editing, explain in plain language what you will build, why, any significant decisions or unfamiliar concepts, and how I will personally test it. Separate REQUIRED from OPTIONAL/DEFERRED checks for the task's level and run REQUIRED checks only. Do not introduce unrequested features or dependencies without approval. After implementation, explain what changed, report the checks you actually ran and give me a short hands-on testing walkthrough. Stop at READY FOR DEVELOPER TESTING. Do not commit or start another task without my approval.
+> Read `AI_DEVELOPMENT_RULES.md`, the "Current state" and the current milestone in `DEVELOPMENT_PLAN.md`, including its SQ checklist items, and only relevant product/handoff sections. Current milestone: **M-___**. Before editing, explain the full working outcome, exact proposed files/functionality, significant decisions/dependencies and how I will test it. Agree the REQUIRED checks for the whole delivery. Once approved, implement all included work without stopping after individual SQ items. Explain unexpected meaningful decisions and ask only when they exceed the approved scope. After implementation, report actual checks and give a practical walkthrough. Stop at READY FOR DEVELOPER TESTING. Do not commit, push or start another milestone without authorization.
 
 ---
 
 ## Changelog
+
+- **0.6:** Replaced per-SQ approval gates with milestone delivery. Retained detailed implementation proposals, developer acceptance and separate Git/deployment authorization. Included SQ items are implemented autonomously; verification is scoped to the integrated outcome.
 
 - **0.5:** Corrected security and domain correctness section references. Strengthened verification scope enforcement and time discipline. Clarified the distinction between implementation approval, developer acceptance and commit authorization. Removed the commit prerequisite from VERIFIED status. Clarified handling of overlapping checks, unexpected findings and deferred verification.
 
