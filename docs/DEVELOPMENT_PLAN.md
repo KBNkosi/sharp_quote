@@ -1,9 +1,28 @@
 # SharpQuote — Incremental Development Plan
 
-**Version:** 0.1  
-**Date:** 15 November 2026  
-**Status:** Phase 0 complete and approved — SQ-004 in review  
+
+**Version:** 0.3
+**Date:** 29 November 2026
+**Conduct and testing rules:** `AI_DEVELOPMENT_RULES.md` (v0.5). This plan does not restate them.
 **Source of truth:** [Product specification](SharpQuote_Developer_Handoff/SharpQuote_Product_Specification.md) (functional scope); [developer handoff](SharpQuote_Developer_Handoff/DEVELOPER_HANDOFF.md) (interactions and proposed architecture); [latest approved high-contrast warm-editorial mockup](<SharpQuote_Developer_Handoff/assets/SharpQuote Event Quote Assistant Dashboard.png>) (visual direction, superseding the earlier gold-heavy palette).
+
+
+## Current state
+
+*Updated by the AI at READY FOR DEVELOPER TESTING, BLOCKED and VERIFIED, and after an authorized commit.*
+
+- **Last VERIFIED:** SQ-004 — developer confirmed hands-on verification and acceptance on 2026-11-29. Phase 0 remains complete.
+- **Current task:** SQ-004 — VERIFIED; styling foundation accepted as implemented, including system-font typography and the skip link.
+- **Next action:** Propose SQ-005 (header, hero and event-photo accent) when the developer authorizes further work; SQ-005 remains NOT STARTED.
+- **Dependency status:** The latest recorded full audit on 2026-11-29 reported zero findings, superseding the earlier Picomatch finding. No audit was rerun for this documentation update.
+- **Commit:** SQ-004 implementation is included in `22ea52b` — `Record the styling foundation as in review.` Developer authorized committing the acceptance and workflow documentation on 2026-11-29; see Git history for `Update development workflow and verify SQ-004`.
+
+Do not restart SQ-004 or repeat previously completed verification solely because the development documentation has been updated.
+
+Inspect the relevant implementation and existing evidence before reconciling the task status.
+
+Do not begin SQ-005 until SQ-004 has been accepted and the developer authorizes further work.
+
 
 ## 1. Objective and boundaries
 
@@ -14,8 +33,13 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 **Process:** Implement one numbered task at a time. AI proposes a plan; developer approves; AI writes tests and code; developer inspects the diff and actual test results; only then commit. Never mark a task complete merely because code was generated.
 
 ## 2. Status conventions
+- **Level (1–4):** The expected verification scope defined in Rules Section 5. Agree on the specific REQUIRED checks before implementation. The level is not permission to execute every available check.
+- **Acceptance evidence:** What must be demonstrated before the developer can accept the task. The AI may not change the acceptance criteria without approval.
+- **Verification ownership:** Each task owns verification of its assigned behaviour. Do not prematurely execute checks assigned to later tasks unless a specific regression risk justifies doing so and the developer approves.
+- **Implementation approval:** Authorization to implement the proposed task.
+- **Implementation acceptance:** Explicit developer acceptance after the applicable hands-on verification.
+- **Commit authorization:** Separate authorization to commit accepted changes. A commit is not a prerequisite for VERIFIED status.
 
-`Not started` → `In progress` → `Review` → `Complete` (or `Blocked`). Record test commands/results, review date and commit reference for completed tasks. A task is **Complete** only when its acceptance checks pass and the developer approves the changes.
 
 ## 3. Phases and tasks
 
@@ -41,13 +65,15 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 **Depends on:** Phase 0.  
 **Excludes:** Working extraction and backend.
 
-| ID | Task | Acceptance evidence | Status |
-|---|---|---|---|
-| SQ-004 | Create theme tokens, typography, accessible focus styles and brand wordmark with orange curved underline | Visual inspection; readable text and control contrast | Review |
-| SQ-005 | Implement header, hero and event-photo accent with a properly licensed/original image | Desktop layout matches selected direction without copying mockup as background | Not started |
-| SQ-006 | Implement enquiry, review and clarification sections with static fictional content | Sections present; semantic headings and controls | Not started |
-| SQ-007 | Make layout responsive at 1440, 834, 390 and 320px | No horizontal page overflow; touch targets usable; mobile sections accessible | Not started |
-| SQ-008 | Add component and basic accessibility checks | Automated tests plus manual keyboard/mobile review | Not started |
+
+| ID | Level | Task | Acceptance evidence | Status |
+|---|---|---|---|---|
+| SQ-004 | 1 | Theme tokens, typography, focus styles, brand wordmark with curved orange underline. Needs D-1. | Semantic theme tokens centralized; Tailwind styling applied correctly; primary button colour supports WCAG AA contrast with white text; focus styling defined and visible on affected interactive elements where present; wordmark follows the approved mockup; font configuration does not require external font requests. Verify only the styling foundation and affected elements. | VERIFIED |
+| SQ-005 | 2 | Header, hero and event-photo accent. Needs D-2. | Desktop layout follows the approved visual direction; photo is licensed or original and stored locally; mockup image is not used as a background. | NOT STARTED |
+| SQ-006 | 2 | Enquiry, review and clarification sections with static fictional content | Required sections present; semantic headings and labelled controls; layout follows the approved visual direction. | NOT STARTED |
+| SQ-007 | 2 | Responsive layout at 1440, 834, 390 and 320 px | No horizontal page overflow; touch targets usable; mobile sections reachable. This task owns responsive layout verification across the specified widths. | NOT STARTED |
+| SQ-008 | 2 | Component tests and keyboard/focus verification for the completed shell | Relevant component tests pass; existing interactive controls are reachable by keyboard with visible focus. Reuse applicable existing test evidence where unchanged. Full accessibility audit remains assigned to SQ-029. | NOT STARTED |
+
 
 **Gate:** Screenshot comparison against **revised high-contrast** reference. Do not revert to all-gold surfaces. The mockup is a design reference, not a code asset.
 
@@ -65,7 +91,16 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | SQ-014 | Implement reviewed CSV export and safe reset confirmation | Corrected values exported; review required; formula injection/quoting tests pass | Not started |
 | SQ-015 | Add browser-level happy-path and failure-path tests | Paste → fixture → edit → review → copy/export passes on desktop and mobile | Not started |
 
-**Gate:** Demonstrate the entire workflow offline with fictional data. The sample enquiry contains **50 Tiffany chairs, 5 round tables and a stretch tent** in Fourways on **28 November** on grass. **Do not confirm the year, guest count, Tiffany style or tent size** without user input. Unresolved values remain visible and may be exported only after explicit review.
+
+**Gate:** Developer reviews the completed responsive interface shell against the latest approved high-contrast mockup.
+
+Confirm that the required sections, visual hierarchy, branding, responsive behaviour and basic keyboard accessibility have been demonstrated.
+
+Reuse valid verification evidence from SQ-004 to SQ-008. Do not repeat previously passing checks unless subsequent changes create a relevant regression risk.
+
+Do not revert to all-gold surfaces. The mockup is a design reference, not a code asset.
+
+The full accessibility audit, comprehensive regression suite and release-level security review remain assigned to Phase 5.
 
 ### Phase 3 — Validated extraction backend
 **Goal:** Introduce a narrow, secure extraction API and integrate it with the existing workflow.  
@@ -109,16 +144,51 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 
 **Gate:** Developer signs off on tested behaviour, security checks, demo claims and known limitations. Production deployment, if later desired, needs a separate privacy/hosting/security review.
 
-## 4. Universal definition of done (each task)
 
-- [ ] Scope and affected files approved before implementation.
-- [ ] Tests/acceptance checks defined (prefer tests first for behaviour).
-- [ ] Small, reviewable diff; no unrelated refactors or unapproved dependencies.
-- [ ] Relevant tests, lint and type checks actually run; commands and outcomes recorded.
-- [ ] Security and privacy implications considered; no secrets or real customer data committed.
-- [ ] Manual visual/keyboard check when UI changes.
-- [ ] Developer reviews diff and explicitly approves commit.
-- [ ] Status, test evidence, outstanding risks and commit reference recorded below.
+## 4. Definition of done (each task)
+
+The definition of `VERIFIED` is governed by Rules Section 12.
+
+### Before implementation
+
+- [ ] Task scope and acceptance criteria understood.
+- [ ] Significant technical decisions and unfamiliar concepts explained.
+- [ ] Applicable decision gates resolved.
+- [ ] Verification level and REQUIRED checks agreed.
+- [ ] Implementation authorized by the developer.
+
+### Before READY FOR DEVELOPER TESTING
+
+- [ ] Approved implementation completed.
+- [ ] REQUIRED checks executed and actual results reported.
+- [ ] Significant changes and their purpose explained in plain language.
+- [ ] Unexpected findings, limitations and relevant risks explained.
+- [ ] Practical developer testing walkthrough provided.
+- [ ] Status and relevant evidence recorded in the progress log.
+
+### Before VERIFIED
+
+- [ ] Developer completed the applicable hands-on verification.
+- [ ] Acceptance criteria demonstrated.
+- [ ] Blocking defects resolved.
+- [ ] Known limitations and non-blocking risks explained and accepted.
+- [ ] Developer explicitly accepted the implementation.
+- [ ] Status and acceptance evidence recorded in the progress log.
+
+### After VERIFIED
+
+- [ ] Developer authorizes the commit, where applicable.
+- [ ] Confirm no secrets or real customer data are included in the changes to be committed.
+- [ ] Commit reference recorded after the authorized commit.
+- [ ] Current state updated to reflect the next proposed task.
+
+A commit is not required before marking a task VERIFIED.
+
+If commit authorization has not been provided, record `Pending authorization`.
+
+If no repository changes were required, record `Not applicable`.
+
+Keep progress records proportional to the task. Minor changes do not require lengthy audit reports or repeated documentation of unchanged evidence.
 
 ## 5. Progress log
 
@@ -129,6 +199,10 @@ Deliver a **single-page, responsive demo MVP** for South African event-equipment
 | 2026-11-16 | SQ-002 | Complete | `npm install` in frontend passed (0 reported vulnerabilities); `npm --prefix frontend run build` passed including TypeScript checks; `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` started; `curl.exe --fail --silent --show-error` requests to `/` and `/src/App.tsx` passed; `git check-ignore` confirmed exclusions and tracking exceptions. No automated tests or lint run (SQ-003). | Developer reviewed and approved completion in chat; no commit | React/TypeScript/Vite scaffold, minimal SharpQuote page, npm lockfile, strict TypeScript settings, root README and Git exclusions added; Git initialized on main. Initial install-path and sandbox errors resolved. No secrets, customer data or service integrations added. SQ-003 remains Not started. |
 | 2026-11-16 | SQ-003 | Complete | In frontend: `npm ci --include=dev`, `npm run lint`, `npm run typecheck`, `npm run test` (1 passed), `npm run test:tooling` (3 passed), `npm run build`, `npm audit --json` (0 findings), and `npm ls minimatch` all passed. | Developer approved completion and initial commit in chat; reference: `537fba7` — `Initialize SharpQuote foundation and development tooling` (also checkpoints SQ-001 and SQ-002). | ESLint 10 configured; TypeScript 5.9 retained for parser compatibility. Scoped minimatch 11.0.8 override removes the vulnerable nested copy; compatibility checks and removal conditions documented. Initial missing-executable, Windows file-lock, stale-resolution and test-cleanup issues resolved. No UI changes in SQ-003. SQ-004 remains Not started. |
 | 2026-11-29 | SQ-004 | Review | From the repo root: `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run test` (2 passed), `npm --prefix frontend run test:tooling` (3 passed), and `npm --prefix frontend audit --json` (0 findings). Production build and visual or keyboard inspection were not run. | Developer requested the status update and commit in chat. Visual acceptance is still outstanding, so the task stays in Review. | Theme tokens, system-font typography, focus-visible styles, skip link and brand wordmark are in the frontend. Tailwind CSS is added through `@tailwindcss/vite`. Header, hero, photography and workflow panels remain SQ-005 onward. |
+| Date to confirm | SQ-004 | READY FOR DEVELOPER TESTING | Reported: 2 component tests and 3 tooling compatibility tests passed; ESLint, TypeScript, production build and Git whitespace checks passed; browser viewport, keyboard, contrast and external-resource checks completed. Production-only dependency audit reported zero findings. | Developer acceptance pending; no commit reported | Tailwind styling foundation, semantic tokens, brand wordmark and skip link implemented. Primary colour changed to #B74424. Existing Picomatch advisory reported. Verification exceeded the expected scope for a Level 1 task. Reconcile D-1, explain the skip link and advisory, and provide developer testing instructions. Evidence and workspace state require confirmation. |
+| 2026-11-29 | Plan v0.3 / Rules v0.5 | — | Documentation only; no application checks run | — | Corrected section references, verification boundaries, task acceptance criteria, progress tracking and commit sequencing. Existing development phases and task IDs retained. |
+| 2026-11-29 | SQ-004 acceptance | VERIFIED | Developer confirmed the task had already been verified. Existing automated evidence retained; documentation diff checked only, with no application checks rerun. | Developer explicitly accepted in chat; implementation commit `22ea52b`. Documentation commit authorized in chat; see Git history for `Update development workflow and verify SQ-004`. | Supersedes earlier pending-review and reconciliation notes for SQ-004. Styling foundation accepted as implemented, including system fonts and the skip link. Latest recorded full audit reports zero findings. SQ-005 remains NOT STARTED. |
+
 
 ## 6. Decisions requiring approval when reached
 

@@ -10,7 +10,7 @@
 - [Sample catalogue](examples/sample_catalogue.json) — fictional sample catalogue.
 
 ## Starting point
-The React frontend foundation and checks are implemented in `../../frontend/`; Phase 0 is complete. SQ-004 (theme tokens, wordmark and focus styles) is implemented and in review. The next unstarted task is SQ-005. Follow [the development plan](../DEVELOPMENT_PLAN.md). Build the frontend against the JSON fixtures before adding the FastAPI backend in Phase 3. Keep all example data fictional. The image is a design reference, not a ready-to-use asset library or functional interface.
+The React frontend foundation and checks are implemented in `../../frontend/`; Phase 0 is complete. SQ-004 (theme tokens, wordmark and focus styles) is VERIFIED following developer acceptance on 29 November 2026. The next unstarted task is SQ-005. Follow [the development plan](../DEVELOPMENT_PLAN.md). Build the frontend against the JSON fixtures before adding the FastAPI backend in Phase 3. Keep all example data fictional. The image is a design reference, not a ready-to-use asset library or functional interface.
 
 ## Important distinction
 The mockup visually shows 28 November, but the customer's message omits a year. The structured fixture intentionally keeps the normalized date unconfirmed. The functional product specification takes precedence over decorative mockup shortcuts.

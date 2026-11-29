@@ -4,7 +4,7 @@ A demo MVP for South African event-equipment hire administrators. The planned wo
 
 ## Current scope
 
-Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, a minimal placeholder page, linting, type checking and component/tooling tests. SQ-004 is in review: theme tokens, a wordmark and keyboard focus styling are implemented, and visual acceptance is still outstanding. Extraction, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
+Phase 0 (SQ-001–SQ-003) is complete: React + TypeScript + Vite foundation, a minimal placeholder page, linting, type checking and component/tooling tests. SQ-004 is VERIFIED: the developer confirmed verification and acceptance of the theme tokens, wordmark and keyboard focus styling on 29 November 2026. SQ-005 (header, hero and event-photo accent) is next and has not started. Extraction, catalogue matching and CSV export are not implemented. No backend, customer data, credentials or external service integration is required.
 
 ## Requirements and local setup
 
