@@ -86,3 +86,27 @@
     outline-offset: 4px;
   }
 }
+
+@layer components {
+  .workflow-panel {
+    @apply min-w-0 border border-border bg-card p-4 text-card-foreground sm:p-5;
+  }
+  .panel-heading { @apply text-xl leading-tight font-bold; }
+  .field-label { @apply mb-1 block text-caption font-semibold; }
+  .field {
+    @apply block min-h-11 w-full min-w-0 border border-input bg-card px-3 py-2 text-body text-foreground;
+  }
+  .field::placeholder { color: var(--muted-foreground); }
+  .field:disabled { @apply bg-muted text-muted-foreground; }
+  .button-primary {
+    @apply inline-flex min-h-11 items-center justify-center border border-primary bg-primary px-4 py-3 text-center text-body font-semibold text-primary-foreground;
+  }
+  .button-primary:hover:not(:disabled) { @apply bg-primary-hover; }
+  .button-secondary {
+    @apply inline-flex min-h-11 items-center justify-center border border-input bg-accent px-4 py-3 text-center text-body font-semibold text-accent-foreground;
+  }
+  .button-secondary:hover:not(:disabled) { @apply bg-muted; }
+  button:not(:disabled), select:not(:disabled), summary { cursor: pointer; }
+  button:disabled { @apply cursor-not-allowed border-border bg-muted text-muted-foreground; }
+  .section-summary { @apply min-h-11 border-b border-border py-3 text-body font-semibold; }
+}

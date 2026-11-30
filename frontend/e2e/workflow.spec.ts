@@ -1,0 +1,160 @@
+import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { makeManyItemsSample } from '../src/test/manyItems'
+import { samples } from '../src/data/sampleEnquiries'
+
+test('sample → edit → review → copy → export and review invalidation', async ({ page, context }, testInfo) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Enquiry review' })).toBeVisible()
+  await expect(page.getByLabel('Guest count', { exact: true })).toHaveCount(0)
+  await page.getByLabel('Fictional example').selectOption('fourways')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByLabel('Confirmed event date')).toHaveValue('')
+  await page.getByRole('button', { name: 'Edit item 3', exact: true }).click()
+  await expect(page.getByLabel('Quantity — item 3')).toHaveValue('')
+  await page.getByRole('button', { name: 'Edit item 1', exact: true }).click()
+  await page.getByLabel('Quantity — item 1').fill('45')
+  await page.getByLabel('Clarification message').fill('Please confirm the event year and tent dimensions.')
+  await page.getByRole('button', { name: 'Copy message', exact: true }).click()
+  await expect(page.getByText('Message copied. Nothing was sent.')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Please confirm the event year and tent dimensions.')
+  await page.getByRole('checkbox', { name: /I have reviewed/ }).check()
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export reviewed CSV' }).click()
+  const download = await downloadPromise
+  const file = await download.path()
+  expect(file).not.toBeNull()
+  const csv = await readFile(file!, 'utf8')
+  expect(csv).toContain('"45"')
+  expect(csv).toContain('"event_date_confirmed"')
+  expect(csv).toContain('quantity-3')
+  await page.getByLabel('Quantity — item 1').fill('46')
+  await expect(page.getByRole('checkbox')).not.toBeChecked()
+  await expect(page.getByRole('button', { name: 'Export reviewed CSV' })).toBeDisabled()
+  await expect(page.getByText(/Your edited message has been kept/)).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('workflow.png'), fullPage: true })
+})
+
+test('invalid and unsupported input can recover; reset can be cancelled or confirmed', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByRole('alert')).toContainText('Please enter')
+  const input = page.getByLabel('Enquiry message')
+  await input.fill('x'.repeat(10001))
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByRole('alert')).toContainText('10,000')
+  await expect(input).toHaveValue('x'.repeat(10001))
+  await input.fill('Please supply 200 blue chairs tomorrow.')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByRole('alert')).toContainText('supported fictional')
+  await expect(input).toHaveValue('Please supply 200 blue chairs tomorrow.')
+  page.once('dialog', dialog => dialog.dismiss())
+  await page.getByRole('button', { name: 'Reset enquiry' }).click()
+  await expect(input).toHaveValue('Please supply 200 blue chairs tomorrow.')
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByLabel('Fictional example').selectOption('rosebank')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByLabel('Confirmed event date')).toHaveValue('2026-12-12')
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByRole('button', { name: 'Reset enquiry' }).click()
+  await expect(input).toHaveValue('')
+  await expect(page.getByLabel('Confirmed event date')).toHaveCount(0)
+})
+
+test('layout and keyboard access at the required viewport widths', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Viewport sweep runs once in the desktop project.')
+  await page.goto('/')
+  const hiddenSkipBounds = await page.getByRole('link', { name: 'Skip to content' }).boundingBox()
+  expect(hiddenSkipBounds!.y + hiddenSkipBounds!.height).toBeLessThanOrEqual(0)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('main')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByLabel('Fictional example')).toBeFocused()
+  await page.getByLabel('Fictional example').selectOption('fourways')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByLabel('Confirmed event date')).toBeVisible()
+  for (const width of [1440, 834, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    for (const title of ['Customer enquiry', 'Enquiry review', 'Customer clarification']) {
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+    }
+    const target = page.getByRole('button', { name: 'Copy message', exact: true })
+    expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    const editor = page.getByRole('button', { name: 'Edit item 3', exact: true })
+    if (await editor.count()) await editor.click()
+    await page.getByRole('region', { name: 'Enquiry details and equipment', exact: true }).focus()
+    await page.getByLabel('Quantity — item 3').focus()
+    await expect(page.getByLabel('Quantity — item 3')).toBeFocused()
+    const focusedField = await page.getByLabel('Quantity — item 3').evaluate(element => ({
+      outlineWidth: getComputedStyle(element).outlineWidth,
+      left: element.getBoundingClientRect().left, right: element.getBoundingClientRect().right,
+    }))
+    expect(focusedField.outlineWidth).toBe('3px')
+    expect(focusedField.left).toBeGreaterThanOrEqual(0)
+    expect(focusedField.right).toBeLessThanOrEqual(width)
+    await page.screenshot({ path: testInfo.outputPath(`width-${width}.png`), fullPage: true })
+  }
+})
+
+test('20-item enquiries stay compact, retain off-page edits and export every item', async ({ page }, testInfo) => {
+  const fixture = makeManyItemsSample()
+  await page.route('**/src/data/sampleEnquiries.ts*', route => route.fulfill({
+    contentType: 'application/javascript', body: 'export const samples = ' + JSON.stringify([samples[0], fixture]),
+  }))
+  await page.goto('/')
+  await page.getByLabel('Fictional example').selectOption('fourways')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByText('Equipment · 3 requested items')).toBeVisible()
+  const threeItemHeight = (await page.getByTestId('review-workspace').boundingBox())!.height
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByLabel('Fictional example').selectOption('many-items')
+  await page.getByRole('button', { name: 'Extract sample enquiry' }).click()
+  await expect(page.getByText('Equipment · 20 requested items')).toBeVisible()
+  await expect(page.getByTestId('equipment-item')).toHaveCount(5)
+  await expect(page.getByLabel('Quantity — item 1')).toHaveCount(0)
+  const reviewHeight = (await page.getByTestId('review-workspace').boundingBox())!.height
+  if (testInfo.project.name === 'desktop') {
+    expect(Math.abs(reviewHeight - threeItemHeight)).toBeLessThan(45)
+    const body = await page.getByTestId('review-body').evaluate(element => ({
+      client: element.clientHeight, scroll: element.scrollHeight, overflow: getComputedStyle(element).overflowY,
+    }))
+    expect(body.overflow).toBe('auto')
+    expect(body.client).toBeLessThanOrEqual(704)
+    expect(body.scroll).toBeGreaterThan(body.client)
+    expect(await page.getByTestId('review-footer').evaluate(element => {
+      const body = document.querySelector('[data-testid="review-body"]')
+      return !body?.contains(element)
+    })).toBe(true)
+  } else {
+    expect(await page.getByTestId('review-body').evaluate(element => getComputedStyle(element).overflowY)).toBe('visible')
+    expect(reviewHeight).toBeLessThan(2600)
+  }
+  await page.getByRole('button', { name: 'Edit item 1', exact: true }).click()
+  await page.getByLabel('Quantity — item 1').fill('101')
+  await page.getByRole('checkbox', { name: /I have reviewed all 20/ }).check()
+  await page.getByRole('button', { name: 'Next equipment page' }).click()
+  await expect(page.getByRole('checkbox')).toBeChecked()
+  await page.getByRole('button', { name: 'Next equipment page' }).click()
+  await page.getByRole('button', { name: 'Edit item 11', exact: true }).click()
+  await page.getByLabel('Quantity — item 11').fill('111')
+  await expect(page.getByRole('checkbox')).not.toBeChecked()
+  await page.getByText('1 detail needs clarification', { exact: true }).click()
+  await page.getByRole('button', { name: /Sample equipment 18: required quantity/ }).click()
+  await expect(page.getByLabel('Quantity — item 18')).toBeFocused()
+  await expect(page.getByLabel('Item description — item 11')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Close item/ })).toHaveCount(1)
+  await page.getByRole('checkbox', { name: /I have reviewed all 20/ }).check()
+  const pending = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export reviewed CSV' }).click()
+  const download = await pending
+  const csv = await readFile((await download.path())!, 'utf8')
+  expect(csv.split('\r\n').filter(Boolean)).toHaveLength(21)
+  expect(csv).toContain('"101"')
+  expect(csv).toContain('"111"')
+  expect(csv).toContain('Sample equipment 20')
+  await page.screenshot({ path: testInfo.outputPath('many-items.png'), fullPage: true })
+})

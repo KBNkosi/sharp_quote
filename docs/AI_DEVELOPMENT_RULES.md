@@ -1,6 +1,6 @@
 # SharpQuote — AI Development Rules
 
-**Version:** 0.6 (replaces 0.5)
+**Version:** 0.8
 **Applies to:** AI-assisted development in the local IDE
 **Operating model:** Developer-directed milestone delivery. The AI explains the complete deliverable, the developer approves, the AI implements and verifies the included work, then the developer tests and accepts the outcome.
 **Authority:** The developer controls scope, significant decisions, acceptance, commits, pushes and deployment.
@@ -11,7 +11,7 @@ This document owns **how work is done** (conduct, decisions, testing, reporting)
 
 ## 1. Purpose and sources of truth
 
-SharpQuote is a demo MVP for small South African event-equipment rental businesses. It converts pasted customer enquiries into editable structured order information, flags missing or ambiguous details, prepares an editable clarification message for copying, and exports human-reviewed CSV. It is not a full SaaS product.
+SharpQuote turns WhatsApp/email enquiries into human-reviewed quotation drafts. M-01 provides fictional-sample capture, review, clarification and CSV export. M-02 adds a sourced catalogue, deterministic pricing and PDF output; M-03 adds validated live extraction. Review and export do not create orders or bookings.
 
 Each reference answers a different question. They are not a ranking.
 
@@ -22,10 +22,11 @@ Each reference answers a different question. They are not a ranking.
 | Latest approved high-contrast mockup (`docs/SharpQuote_Developer_Handoff/assets/`) | Visual direction |
 | `DEVELOPMENT_PLAN.md` | Task IDs, order, levels, dependencies, acceptance criteria, status |
 | This document | Development conduct, decisions, testing, reporting |
+| `CATALOGUE_AND_PRICING_REFERENCE.md` | Published catalogue rates, provenance and configurable pricing policies |
 
 **Conflicts**
 - If two sources disagree, stop, state the conflict and ask. Do not silently reinterpret requirements.
-- Already resolved: the latest approved high-contrast mockup supersedes the older gold-heavy mockup and any conflicting palette guidance in the handoff. Proposed design tokens in the handoff are starting points, not fixed values.
+- Use the high-contrast visual reference and established semantic tokens in the frontend.
 - Do not introduce authentication, subscriptions, live inventory, payment handling, automated WhatsApp messages or any other excluded feature without approval.
 
 
@@ -237,7 +238,7 @@ Do not start another milestone, commit, push, merge or deploy without authorizat
 
 Install only components needed for the current task. Do not add Bootstrap, Material UI, Ant Design or any competing design system without approval. Prefer native semantic HTML for simple elements.
 
-**Visual direction.** Follow the latest approved high-contrast mockup: white surfaces, light neutral canvas, dark readable text, restrained warm/rust accents, clear hierarchy and the established SharpQuote branding. Preserve the event-photo accent and the curved orange wordmark underline where present in the approved reference. Do not revert to the gold-heavy mockup.
+**Visual direction.** Follow the latest approved high-contrast mockup: white surfaces, light neutral canvas, dark readable text, restrained warm/rust accents, clear hierarchy and the established SharpQuote branding. Preserve the event-photo accent and the curved orange wordmark underline where present in the approved reference.
 
 **Tokens.** Centralize semantic colours, typography, spacing, radii and interaction states. Verify handoff tokens visually. The implementation already uses a darker primary (#B74424) for white-text contrast; inspect only the existing token files before replacing any established token.
 
@@ -274,18 +275,29 @@ Do not call an advisory harmless merely because a production-only audit is clean
 ## 9. Domain correctness
 
 - Do not infer equipment quantities from guest counts.
-- Never invent an event year or date, guest count, quantity, style, SKU, address, tent size, price, delivery fee or stock availability.
+- Never invent an event year/date, guest count, quantity, style, supplier SKU, address, tent size, rate, fee or stock availability. App-generated internal IDs must not be presented as supplier codes.
 - Preserve the original enquiry text separately from extracted fields. Unconfirmed or relative dates need explicit handling and confirmation.
 - Catalogue matching states are `matched`, `needs_confirmation` and `unmatched`. Ambiguity stays visible for human review.
-- Human review is required before CSV export. Editing any extracted field invalidates the previous review.
+- Human review is required before CSV or planned quotation PDF export. Relevant changes to captured facts, product selection, rates, hire basis, charges, discounts or tax invalidate review and require current output regeneration.
 - Unresolved export fields may be blank and flagged. Blank never means zero.
 - Clarification messages are editable and copy-only, never auto-sent.
 - Preserve user input after errors and support retry. Never invent success states.
 - Label simulated extraction clearly whenever it is not using live AI.
+- Public catalogue rates, other suppliers' observed practices, chosen demo assumptions and unknown/conflicting settings must stay distinct. Record source/date/version; never present a reference profile as company-confirmed or as an official BK quotation.
+- Calculate pricing deterministically in integer minor units from reviewed data/settings. AI may propose facts/matches, not invent commercial policy or authoritative totals. Possession dates do not automatically become charged days; honor documented inclusions.
+- Missing/unpriced, confirmed zero, included and not-applicable are distinct. Unresolved required commercial information produces an incomplete estimate, not a complete reviewed quotation.
+- PDF is the planned customer-facing output; CSV is secondary handover. Do not assume a specific company uses Excel/CSV internally or that our export imports directly into its system.
 
 ---
 
 ## 10. Reporting
+
+### Repository documentation
+
+- Document final decisions, requirements, implementation guidance, current status and relevant verification evidence.
+- Keep private discussions, exploratory reasoning, rejected alternatives and commercial strategy out of product documentation, READMEs and handoff files.
+- Development logs record delivered changes, checks, status and commit references; do not transcribe conversations or feedback exchanges.
+- Distinguish implemented capabilities from planned work. Record source facts and configurable assumptions only where needed to implement or use the product.
 
 ### Before implementation
 Use the proposal format in Section 2.
@@ -358,6 +370,9 @@ Do not commit, push, merge, deploy or begin the next milestone without authoriza
 ---
 
 ## Changelog
+
+- **0.8:** Added documentation content standards.
+- **0.7:** Added catalogue provenance, deterministic pricing, quotation completeness and PDF output requirements.
 
 - **0.6:** Replaced per-SQ approval gates with milestone delivery. Retained detailed implementation proposals, developer acceptance and separate Git/deployment authorization. Included SQ items are implemented autonomously; verification is scoped to the integrated outcome.
 

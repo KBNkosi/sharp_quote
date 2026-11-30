@@ -1,130 +1,156 @@
-# SharpQuote
-**Product Specification** | Version 0.1 — Demo MVP  
-**Date:** 15 November 2026 • **Status:** Proposed build specification • **Market:** South African event equipment rental businesses
+# SharpQuote — Product Specification
 
----
+**Version:** 0.3
+**Date:** 30 November 2026
+**Status:** M-01 implemented; catalogue, pricing, PDF and live extraction planned.
+**Market:** South African event-equipment hire businesses.
 
-## 1. Product purpose
-SharpQuote is a lightweight, human-reviewed enquiry-capture assistant for small and mid-sized South African event equipment rental businesses. It converts pasted customer enquiries (typically copied from WhatsApp or email) into structured, quote-ready order records. It does not generate binding quotations or confirm inventory availability in v0.1.
+## 1. Product purpose and current implementation
 
-* **Primary buyer:** Owner or quotation administrator at a multi-item event rental business.
-* **Initial commercial objective:** Demonstrate reduced manual transcription and secure interest in a fixed-scope paid implementation. The demo is not a production SaaS.
+SharpQuote is a human-reviewed assistant for turning WhatsApp/email enquiries into catalogue-matched quotation drafts. It captures stated requirements, proposes product matches, highlights relevant uncertainty and carries confirmed details into deterministic pricing and a customer-facing quotation document.
 
-## 2. Core problem and value proposition
-Customer messages mix event dates, suburbs, guest counts, equipment names, quantities, and incomplete requests. Staff may need to retype this information into spreadsheets and resolve ambiguities before preparing a quote. SharpQuote structures the enquiry, highlights missing information, and exports an editable record. 
+An enquiry is not a committed order. Extraction, review, pricing and document download do not create a booking, reserve inventory or send anything to a customer.
 
-*Note: The actual prevalence of spreadsheet-based workflows and measurable time savings must be validated through sales outcomes; neither is assumed as fact.*
+**Implemented now:** M-01 provides explicit fictional-sample extraction, editable enquiry details and equipment, relevant clarification, human review and safe CSV export. It is READY FOR DEVELOPER TESTING; acceptance is pending. There is no live AI, reference price book, pricing engine or PDF quotation implementation yet.
 
-## 3. User and workflow
-**Single user role for v0.1:** Quotation administrator (no login, permissions, client accounts, or multi-user features).
+**Next planned capability:** A sourced reference catalogue, confirmed product selection, reviewed pricing, quotation preview/PDF and secondary data export. Live AI follows this commercial workflow. See the [development plan](../DEVELOPMENT_PLAN.md) for status and implementation gates.
 
-1. Paste a fictional or consented customer enquiry into a text box.
-2. Click **Extract**; receive structured event fields and item lines.
-3. Review proposed catalogue matches, unresolved fields, and any model uncertainties.
-4. Edit values, confirm or leave unresolved catalogue matches, and generate a clarification message.
-5. Export a CSV containing one row per requested item with shared event metadata.
+## 2. Product outcome
+
+Prepare a reviewed quotation draft from a customer enquiry: capture requirements, confirm catalogue products, resolve relevant missing details, calculate prices and export the document.
+
+The administrator controls product selection, corrections, review and sending.
+
+## 3. User and target workflow
+
+One quotation administrator; no login, customer accounts or multi-user permissions.
+
+1. Paste a fictional/authorized enquiry; preserve the original wording.
+2. Extract stated facts; distinguish sample simulation from live AI.
+3. Confirm catalogue products/variants and quantities; leave uncertain lines unresolved.
+4. Prepare only relevant clarification questions; preserve supplied optional logistics.
+5. Apply sourced prices and configured pricing rules, with transparent manual overrides.
+6. Review all enquiry and commercial details. Identify partial/incomplete estimates.
+7. Preview and download a customer-facing quotation PDF when implemented; optionally export structured data for internal use.
+8. The administrator manually sends the reviewed document using their existing channel.
+
+CSV provides structured internal export. Native Excel export and software-specific integrations are outside the current scope.
 
 ## 4. Functional requirements
 
+Existing IDs retain traceability; new commercial requirements are planned work, not claims of completion.
+
 | ID | Requirement | Priority |
-| :--- | :--- | :--- |
-| **FR-01** | Paste free-form enquiry text; enforce maximum length and nonempty input. | Must |
-| **FR-02** | Extract event date, suburb/location, guest count, surface type, delivery/collection preferences, and requested equipment. | Must |
-| **FR-03** | Support multiple line items with quantity, raw description, normalized category, and requested variant. | Must |
-| **FR-04** | Use a small configurable sample catalogue to suggest matches; never silently invent SKUs. | Must |
-| **FR-05** | Flag missing/ambiguous information, including tent size, chair style, quantities, and uncertain dates. | Must |
-| **FR-06** | Allow human correction of extracted fields and item rows before export. | Must |
-| **FR-07** | Generate editable clarification text; never auto-send messages. | Must |
-| **FR-08** | Export a UTF-8 CSV with one row per line item and shared enquiry metadata. | Must |
-| **FR-09** | Display extraction errors without losing the pasted enquiry. | Must |
-| **FR-10** | Offer two or three synthetic example enquiries for demonstration. | Should |
-| **FR-11** | Store sessions, sync live Google Sheets, or calculate quotes. | Out of scope |
-
-
+|---|---|---|
+| FR-01 | Nonempty/length validation for pasted enquiry text; preserve input on failure. | Must |
+| FR-02 | Capture stated event date, location, guest count, surface, delivery/collection preferences and equipment without inventing facts. | Must |
+| FR-03 | Multiple editable equipment lines, quantities, original wording, category and variant. | Must |
+| FR-04 | Suggest catalogue matches; explicitly confirm ambiguous products; never invent supplier SKUs. | Must |
+| FR-05 | Flag relevant uncertainty, including missing quantity, ambiguous style, tent dimensions and unconfirmed dates. | Must |
+| FR-06 | Human correction and review; relevant changes invalidate review. | Must |
+| FR-07 | Editable, copy-only clarification; honest clipboard feedback; no automatic sending. | Must |
+| FR-08 | Safe UTF-8 CSV/data export for internal use; one row per requested item, with source/corrected data retained. | Must |
+| FR-09 | Recoverable extraction failures without lost input or fabricated success. | Must |
+| FR-10 | Fictional sample scenarios, clearly identified as simulated. | Should |
+| FR-11 | Session storage, live Sheets sync and full rental-business management remain excluded. | Out of scope |
+| FR-12 | Source-backed catalogue and price records with units, variants, version/date, URL and verification status. | Must; planned M-02 |
+| FR-13 | Deterministic line pricing, hire-unit rules, inclusions, additional charges, discounts and configured tax treatment. | Must; planned M-02 |
+| FR-14 | Configurable business profile and quotation/customer details; public facts separate from editable demonstration assumptions. | Must; planned M-02 |
+| FR-15 | Reviewed quotation preview and downloadable PDF with accurate totals, status, terms and pagination. | Must; planned M-02 |
+| FR-16 | Record manual rate overrides and their reasons; retain source rate/version without silently changing reviewed prices. | Must; planned M-02 |
+| FR-17 | Integrated workflow verification and consistent reviewed values across screen, PDF and data export. | Must; planned M-02/M-04 |
 
 ## 5. Data specification
 
-| Entity | Fields |
-| :--- | :--- |
-| **Enquiry** | `enquiry_id` (generated), `raw_message`, `captured_at`, `source` (manual paste), `extraction_status` |
-| **Event** | `event_date`, `event_date_confidence`, `suburb`, `venue_address`, `guest_count`, `surface_type`, `delivery_date`, `collection_date` |
-| **Line item** | `line_id`, `raw_item_text`, `category`, `product_variant`, `quantity`, `unit`, `suggested_sku`, `match_status`, `notes` |
-| **Review** | `missing_fields[]`, `warnings[]`, `clarification_message`, `reviewed` flag |
-| **Export** | `enquiry_id`, `event_date`, `suburb`, `venue_address`, `guest_count`, `surface_type`, `delivery_date`, `collection_date`, `raw_item_text`, `category`, `variant`, `quantity`, `unit`, `sku`, `match_status`, `notes` |
+The following is the target model, not the current API contract. Final types/schema changes belong in the implementation proposal.
+
+| Entity | Information |
+|---|---|
+| Enquiry | Internal ID, original message, extraction mode/status, stated event facts and source evidence. |
+| Event/context | Original date wording, confirmed ISO dates, suburb, optional address/guest/surface/logistics, explicit clarification relevance. |
+| Requested item | Original wording, corrected description, quantity/unit, category/variant, selected product and match status. |
+| Catalogue product | Internal product ID; supplier SKU only if verified; name/category/variant/dimensions; unit; inclusions/exclusions. |
+| Price record | Amount in integer minor units, currency, charge basis, hire rule, source URL, checked date, price-book version and verification status. |
+| Business profile | Identity/branding, tax basis, hire policies, applicable service charges, discounts, quote validity and payment/security settings. Unknown settings remain explicit. |
+| Quote draft/line | Quotation ID/reference/revision, fictional customer/contact details for demos, issue date, selected product/rate snapshot, quantity, chargeable units, overrides/reasons, calculated amounts and outstanding issues. |
+| Review/output | Review confirmation/revision, clarification, completeness status, quotation PDF and secondary data export. |
+
+Missing, unpriced, included, not applicable and confirmed zero are distinct states. Never turn an unknown price/quantity/fee into zero. Customer venue addresses are not mandatory for every initial quotation enquiry.
+
+## 6. Domain, matching and pricing rules
+
+- Do not infer quantities from guest count, invent a year, select an uncertain variant, create supplier SKUs or claim stock availability.
+- Keep original text separate from corrected facts. Store full confirmed dates as ISO YYYY-MM-DD; preserve partial wording.
+- Matching states remain matched, needs_confirmation and unmatched; proposed matches and human-confirmed selections must remain distinguishable.
+- Clarify only relevant omissions. Missing guest count, exact address or logistics dates are not automatically requirements. Fourways asks about year, Tiffany style, tent size and tent quantity.
+- Retain supplied optional values. Request missing logistics only where an explicit delivery/setup/collection requirement needs clarification; ask about guests only where equipment requirements depend on them.
+- Compute prices in application code from reviewed catalogue rates/settings, not AI arithmetic or invented model prices.
+- Chargeable hire units are separate from possession dates. Do not automatically multiply by calendar days between delivery and return.
+- Apply documented product/package inclusions; avoid duplicate delivery, collection or setup charges.
+- Support unknown/inclusive/exclusive/not-applicable tax treatment without assuming BK's registration or price basis.
+- Keep booking payments and refundable security separate from hire/service charges; exact commercial/tax policy must be configured, not guessed.
+- Relevant edits to quantities, products, rates, hire basis, charges, discounts or tax clear review and require regeneration of the current quotation output.
+- Unpriced or commercially unresolved work is an incomplete estimate, not a complete reviewed quotation. Required settings must be reviewed before issuing a complete quotation draft; irrelevant optional details may remain blank.
+
+## 7. Catalogue evidence and assumptions
+
+Use BK Party Hire's published catalogue as the reference for approximately 20–30 straightforward products. Record public rates as dated published reference data, not company-confirmed operational prices or live stock.
+
+Catalogue documentation distinguishes:
+
+1. Published BK facts.
+2. Observed practices from other named suppliers.
+3. Explicit configurable prototype assumptions.
+4. Unknown/conflicting information.
+
+Never copy another supplier's policy into BK's profile as a confirmed fact. The prototype uses SharpQuote/demo identity and fictional customer details; do not present a document as officially issued by BK.
+
+See [catalogue and pricing reference](../CATALOGUE_AND_PRICING_REFERENCE.md) for source rates and configuration requirements.
+
+## 8. Interface and document output
+
+- Retain the approved high-contrast design, square outer panel, curved 160px photo accent and no header demo badge.
+- Use Enquiry review and From enquiry to quote-ready details.
+- Preserve five-item pagination, one expanded editor, off-page issue navigation and edits across pages. Review/export covers every item.
+- Cap desktop review-body height; keep confirmation outside it. Mobile uses normal page scrolling.
+- Planned commercial layout: enquiry input, enquiry/product/pricing review, quotation summary/preview with clarification retained.
+- PDF is the primary customer-facing output. CSV remains a secondary internal handover; native Excel and specific software integrations are deferred.
+- Planned PDF: business/customer details, reference/date/validity, relevant event/hire details, priced lines, charges/discounts/tax/totals, applicable notes/terms and explicit outstanding information. Test multi-page layouts and long descriptions.
+- Final messaging/document sending remains manual. A quotation is separate from a booking and from an invoice.
+
+## 9. Technical approach
+
+React/TypeScript/Vite/Tailwind remain approved. M-02 can use local catalogue/profile data and deterministic pricing before a backend exists. Select/pin any PDF dependency only in an approved implementation proposal.
+
+M-03 introduces FastAPI/Pydantic and an approved server-side AI adapter. Model output is untrusted and validated. AI may suggest facts/matches; prices, charging policy and totals come from application-controlled catalogue/settings.
+
+No database or saved quote-history service is included in the current scope. Preserve reviewed rate snapshots within a draft; do not imply persisted history across refresh. Credentials remain server-side; fictional-only demonstrations remain the default.
+
+## 10. Verification and acceptance
+
+- Preserve M-01's existing correctness, error recovery, copy/reset, responsive and review-invalidation checks.
+- Test exact/ambiguous/unmatched catalogue requests and confirmed product corrections.
+- Test amounts/rounding, units/periods, inclusions, discounts, tax modes, overrides and unknown versus zero.
+- A 20-item draft retains edits across pages and exports every item.
+- PDF and internal export must agree with the reviewed draft. Test incomplete estimates, multi-page breaks, long descriptions and review invalidation.
+- Protect CSV against formula injection and correct quoting/newlines. Safely render untrusted text in UI/PDF.
+- Test live extraction only in its assigned milestone, including malformed responses and prompt-injection data.
+- Verify the complete workflow using representative fictional enquiries, including unresolved items and corrected values.
+
+## 11. Privacy and exclusions
+
+Use fictional enquiries/customers for demos. Public reference product/price facts are allowed when attributed and clearly distinguished from fictional data and assumptions. Real customer messages require explicit business authorization; do not log them by default.
+
+Excluded: WhatsApp integration/automated messaging, inventory reservations/live stock synchronization, payments, invoices, confirmed booking management, delivery routing, authentication, database/CRM, subscriptions, multi-tenancy and deployment automation. Downloadable reviewed quotation drafts are now planned; full rental management is not.
 
 
+## 12. Delivery order and open decisions
 
-* All optional fields may be blank.
-* Store dates in ISO `YYYY-MM-DD` after confirmation.
-* Preserve the original customer wording alongside normalized values.
-* CSV fields must be correctly quoted/escaped to prevent spreadsheet formula injection.
+1. M-01: complete developer acceptance of the implemented local enquiry workflow.
+2. M-02: sourced catalogue, matching, deterministic pricing, reviewed quotation PDF and secondary data export.
+3. M-03: validated live AI extraction integrated with that model.
+4. M-04: integrated QA, security and demonstration evidence.
 
-## 6. Extraction and validation rules
-* Never fabricate missing quantities, dates, addresses, product variants, prices, or availability.
-* “60 guests” is not automatically “60 chairs”; present as a suggestion only, not a confirmed line-item quantity.
-* Relative dates (“next Saturday”) and dates without a year must be flagged or resolved against an explicit reference date with user confirmation.
-* Catalogue matching may suggest one or more entries; ambiguous matches remain unresolved until reviewed.
-* A tent requested without dimensions is incomplete; surface type matters only when relevant to the requested equipment.
-* Collection date and delivery fee are not inferred from a generic 24-hour hire assumption.
-* If model output is invalid, fail safely and allow retry; do not export unreviewed hallucinated values.
-* No stock, price, or delivery-fee claims without an explicitly supplied business catalogue and pricing rules.
+Before M-02 coding: approve the exact files, catalogue subset/source snapshot, pricing assumptions, PDF library/layout, customer/profile fields, completeness rules and tests. Before M-03: choose provider/model, budget, API limits and security controls. Software-specific integrations require a separate specification.
 
-## 7. Demo interface
-
-| Screen/section | Purpose |
-| :--- | :--- |
-| **Enquiry input** | Large paste field, example picker, Extract action. |
-| **Review workspace** | Editable event details and item table with match status and warning indicators. |
-| **Clarification panel** | Editable message addressing unresolved questions. |
-| **Export action** | Download reviewed CSV and show success/error state. |
-
-
-
-* A single responsive page with clearly separated sections is sufficient.
-* Prioritize readable tables and an obvious before/after demonstration over decorative dashboards.
-
-## 8. Technical approach
-* **Proposed stack:** React frontend; Python/FastAPI API; schema-validated structured AI extraction (provider/model selected during implementation); local JSON sample catalogue; client-side or API-generated CSV.
-* **Storage & security:** No database is required for the first demo. Keep API credentials server-side and avoid logging pasted messages.
-* **Fallback mode:** If paid AI access is unavailable, the demo can run with a clearly labeled deterministic example mode, but must not be represented as live AI extraction.
-* **Suggested endpoints:**
-  * `POST /api/extract` (raw text + reference date → validated draft)
-  * `GET /api/catalogue` (sample items)
-* **Implementation details:** CSV export can run in the frontend after review. Use Pydantic schemas and automated tests for extraction normalization and CSV handling.
-
-## 9. Privacy and operational safeguards
-* Use entirely fictional names, phone numbers, event details, and catalogues for public demonstrations.
-* Do not connect to WhatsApp accounts or ingest actual customer chats in v0.1.
-* If testing real messages later, obtain business authorization and handle personal information in line with POPIA and service-provider requirements.
-* Do not claim a quotation is final, a product is available, or a price is confirmed.
-* Require human review before export and customer communication.
-
-## 10. Acceptance criteria
-* Given a multi-item enquiry, the demo extracts all explicitly stated item lines and event facts into editable fields.
-* Given unspecified chair quantities or tent size, the demo leaves them unresolved and proposes an appropriate clarification.
-* Given ambiguous catalogue terminology, the demo avoids a forced SKU match.
-* The user can correct fields and export a CSV that reflects their corrections.
-* CSV handles commas, quotes, multiline text, and formula-like inputs safely.
-* Malformed AI responses produce a recoverable error instead of fabricated data.
-* The complete example workflow can be shown in a 60–90-second sales walkthrough.
-
-## 11. Explicit exclusions
-No WhatsApp Business API integration, automated outbound messages, payment processing, inventory reservation, live stock checks, delivery routing, invoicing, final PDF quotes, multi-tenant SaaS, authentication, CRM integration, or subscriptions. These are potential paid implementation extensions only after customer interest is demonstrated.
-
-## 12. Build and sales milestones
-
-| Stage | Deliverable | Gate |
-| :--- | :--- | :--- |
-| **1. Demo** | Working extraction, review, sample catalogue, and CSV export | Pass acceptance scenarios |
-| **2. Sales asset** | 60–90-second recording using fictional enquiries | Clearly demonstrates time-saving workflow without unverified claims |
-| **3. Outreach** | Personalized demo outreach to 5 relevant operators, expanding to 10–15 if warranted | Track delivered messages, replies, demos requested, and paid discussions |
-| **4. Paid pilot** | Client-specific catalogue and spreadsheet mapping, only with agreed scope | Written deliverables, price, and acceptance criteria |
-
-
-
-## 13. Open decisions and assumptions
-* Brand name “SharpQuote” is selected provisionally; trademark/domain availability is not verified.
-* The initial R1,000–R2,500 implementation range is a hypothesis, not a validated market price.
-* The sample catalogue will be fictional, with common local equipment terms (Tiffany chairs, round tables, stretch tents, linen, glassware).
-* AI provider and hosting method should be chosen for low operating cost and reliable demo delivery.
-* Prospect use of spreadsheets and quote turnaround times are unverified; outreach should not assert them as facts.
+See the development plan for task mapping and progress.

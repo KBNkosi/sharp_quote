@@ -1,36 +1,41 @@
-# SharpQuote — Developer Handoff v0.1
-**Date:** 15 November 2026  
-**Status:** Approved visual direction; Phase 0 complete; see [development plan](../DEVELOPMENT_PLAN.md) for current task status  
+# SharpQuote — Developer Handoff v0.3
+**Date:** 30 November 2026
+**Status:** M-01 pending developer acceptance; catalogue, pricing, PDF and live extraction planned. See [development plan](../DEVELOPMENT_PLAN.md).
 **Primary references:** [Product specification](SharpQuote_Product_Specification.md) and [approved design reference](<assets/SharpQuote Event Quote Assistant Dashboard.png>)
 
 ## 1. Purpose and scope
-A single-page responsive tool for event equipment hire administrators in South Africa. Paste a customer enquiry (WhatsApp/email copied manually), extract event facts and equipment requests, review and correct them, prepare an editable clarification message, and export a reviewed CSV. This is a **demo MVP**, not a quotation engine, inventory system or WhatsApp integration.
+A single-page responsive assistant for South African event-equipment hire administrators. Target workflow: paste a WhatsApp/email enquiry, extract facts, confirm catalogue products, resolve relevant uncertainty, apply deterministic reviewed pricing and download a quotation draft PDF. CSV is secondary internal handover. Current M-01 implements the local fictional-sample enquiry/CSV workflow only; sourced pricing/PDF and live AI remain planned. This is not a full rental-management or WhatsApp system.
 
-The mockup is a visual target, **not proof of working behaviour**. The approved aesthetic is the **high-contrast warm-editorial direction** with an event-hire photograph, distinctive sweeping orange underline beneath the SharpQuote wordmark, dark readable typography, light surfaces, terracotta primary buttons, gentle borders, and a compact mobile layout. This supersedes the earlier gold-heavy backgrounds, as specified in the [AI development rules](../AI_DEVELOPMENT_RULES.md).
+**Enquiry handling:** Captured details remain a quotation enquiry; review/export does not imply an order or booking. Clarify only relevant omissions: missing logistics are not automatically required unless an explicit delivery/setup/collection request needs them. Guest count is requested only where equipment requirements depend on it; setup surface is requested where relevant to the equipment/setup. Supplied optional details remain captured.
+
+The visual direction uses high contrast with an event-hire photograph, distinctive sweeping orange underline beneath the SharpQuote wordmark, dark readable typography, light surfaces, terracotta primary buttons, gentle borders, and a compact mobile layout.
+
+BK Party Hire's published catalogue supplies the planned reference products and rates. Keep source data separate from configurable business policies. See the [catalogue and pricing reference](../CATALOGUE_AND_PRICING_REFERENCE.md).
 
 ## 2. Visual implementation guidance
-These are **historical proposed starter tokens**, not colors measured from the image. The cream/gold background suggestions below are superseded by the approved high-contrast direction; they are not the final implementation palette. Select final tokens during SQ-004 against the supplied mockup and contrast requirements.
+Use the semantic tokens in `frontend/src/index.css`.
 
-| Token | Suggested value | Use |
+| Token | Value | Use |
 |---|---|---|
-| `--page` | `#F8F0E6` | warm cream canvas |
-| `--surface` | `#FFFDF9` | input, review, and clarification panels |
-| `--surface-muted` | `#F7E8D9` | field groups / subtle accents |
-| `--ink` | `#2C1A15` | dark brown body and headings |
-| `--accent` | `#C7471D` | primary actions |
-| `--accent-hover` | `#A83717` | button hover |
-| `--brand-underline` | `#F07819` | curved brand underline |
-| `--border` | `#E8D6C8` | separators |
-| `--success` | `#237B47` | confirmed catalogue match |
-| `--warning` | `#9A5B08` | incomplete/uncertain fields |
+| `--background` | `#F7F8FA` | Page canvas |
+| `--card` | `#FFFFFF` | Workflow panels |
+| `--foreground` | `#242424` | Body text and headings |
+| `--primary` | `#B74424` | Primary actions |
+| `--primary-hover` | `#963719` | Primary hover |
+| `--brand-accent` | `#C65B35` | Brand accent |
+| `--brand-underline` | `#F07819` | Curved wordmark underline |
+| `--border` | `#D8DBE2` | Separators |
+| `--success` | `#237A57` | Success status |
+| `--warning` | `#87540A` | Incomplete or uncertain fields |
 
-Use a readable sans-serif for application controls; a restrained editorial serif may be used for the main hero headline. The curved orange logo underline can be implemented as an inline SVG or CSS pseudo-element. Do **not** use the mockup image itself as a UI background or treat it as extractable code. The event photo in the mockup is visual inspiration, not a licensed standalone asset: obtain a properly licensed image or create an original one before production.
+Use system sans-serif fonts, the existing wordmark component and the original local event photograph. The outer panel has square corners; the 160px desktop photo keeps its curved inner edge.
 
 ### Desktop layout (approximately >= 1100px)
-- Header: SharpQuote wordmark + orange underline, descriptive subtitle, `Demo (v0.1)` chip.
+- Header: SharpQuote wordmark + orange underline and descriptive subtitle. No demo badge; label sample extraction at its controls instead.
 - Event photo is a narrow decorative strip / panel on the left, with no information hidden behind it.
-- Hero: “From enquiry to quote-ready order” and one short explanatory line.
-- Three adjacent functional regions: **Customer enquiry** (input + Extract), **Extracted order** (editable event details + equipment rows), **Customer clarification** (editable message + Copy + Export + Reset).
+- Hero: “From enquiry to quote-ready details” and one short explanatory line.
+- Current M-01 regions: **Customer enquiry**, **Enquiry review**, **Customer clarification**. Planned M-02: enquiry input, enquiry/product/pricing review and quotation summary/preview, with editable clarification retained. PDF becomes the primary customer-facing download; CSV becomes secondary data export.
+- Equipment uses five compact summaries per page and a single expanded editor. Warnings navigate to the relevant item/page. The review body has a viewport-aware maximum height with internal desktop scrolling; review confirmation sits outside it. All items are included in review and export regardless of the displayed page.
 - Prefer sufficient space for editable fields and tables; adjust widths from the concept as needed. Do not sacrifice readability to match the image pixel-for-pixel.
 
 ### Tablet (roughly 700–1099px)
@@ -42,24 +47,27 @@ Use a readable sans-serif for application controls; a restrained editorial serif
 - Single column. Header and short hero; enquiry input and Extract action first.
 - Use collapsible sections for event details, equipment, and clarification; retain visible warning counts.
 - Buttons span the available width; support touch targets ~44px tall.
+- Use the same five-item pagination and single expanded editor with ordinary page scrolling. Do not create a nested vertical scrolling review area on mobile. Keep optional details collapsed unless supplied or relevant.
 - Decorative event photography may become a short banner or be hidden if it pushes the task below the fold.
 - No phone bezel, fake OS status bar, or mockup chrome in the implemented app.
 
 ## 3. Component map
-Suggested React components, not a required file hierarchy:
+Functional component responsibilities:
 
 ```
 App
 ├── AppHeader / BrandWordmark
-├── HeroIntro / EventPhotoAccent
-├── EnquiryInput (text, examples, extract, loading/error)
+├── IntroHero / event photo
+├── EnquiryPanel (text, examples, extract, loading/error)
 ├── ReviewWorkspace
 │   ├── EventDetailsForm
-│   ├── EquipmentTable / MobileEquipmentList
+│   ├── EquipmentList (five per page, one expanded editor)
 │   └── ReviewWarnings
-├── ClarificationEditor (generate, edit, copy)
+├── ClarificationPanel (generate, edit, copy)
 └── ExportActions (review confirmation, CSV download, reset)
 ```
+
+Planned M-02 additions to this map: catalogue product confirmation, deterministic pricing, quotation summary/preview and PDF/data export. These components do not exist yet; select exact files/interfaces in the implementation proposal.
 
 ## 4. Core state model
 - `rawMessage`: original pasted text, never silently modified.
@@ -71,7 +79,7 @@ App
 - `clarificationMessage`: editable user-facing draft; copy only, no sending.
 - `exportStatus`: `idle | exporting | success | error`.
 
-**Important:** Never conflate `missing`, `unknown`, and `confirmed`; do not substitute a default value for an unprovided customer detail.
+**Important:** Never conflate `missing`, `unknown`, and `confirmed`; do not substitute a default value for an unprovided customer detail. Planned commercial state additionally distinguishes unpriced, included, not applicable and confirmed zero. Keep catalogue/source rate, selected product, quote-specific overrides/reasons, chargeable units, charges/tax/discounts and reviewed quotation revision. Changes to relevant facts, rates or policies invalidate review. No persisted quote history is implied.
 
 ## 5. Interaction specification
 1. **Paste:** accept nonempty free text; enforce a configurable maximum length and show helpful inline errors.
@@ -79,8 +87,9 @@ App
 3. **Review:** show every explicitly requested equipment item; editable event fields and item rows; warn on missing year, ambiguous variant, unknown tent size and absent quantities.
 4. **Catalogue matching:** show `matched`, `needs_confirmation`, or `unmatched`; suggestions do not become confirmed SKUs without review.
 5. **Clarification:** generate a suggested message from unresolved fields; allow user edits; Copy action gives visible feedback; never auto-send.
-6. **Review confirmation:** explicitly mark the draft reviewed. Unresolved fields may remain blank, but they must remain marked unresolved in export.
-7. **Export:** one CSV row per requested item with repeated event metadata; use user-corrected values; refuse export before explicit review; protect spreadsheet cells against formula injection.
+   Only relevant omissions generate questions. For Fourways, ask about the event year, Tiffany style, tent size and tent quantity; do not automatically ask for guest count, venue address or delivery/collection dates. Draft context explicitly records any logistics or guest-count requirements; do not guess requirements from empty fields or keyword matching.
+6. **Review confirmation:** explicitly review all items/pages. M-01 may export relevant unresolved fields as blank/flagged data. M-02 additionally reviews pricing/policies: unpriced or required commercial gaps produce an incomplete estimate, not a complete quotation. Capture/export does not create a booking.
+7. **Output:** M-01 exports reviewed CSV with one row per item and formula protection. Planned M-02 adds quotation preview/PDF as primary output; use current reviewed products, rates and totals. CSV remains secondary handover. Downloading never sends anything or guarantees downstream system compatibility.
 8. **Reset:** warn before discarding entered/edited data; clear all workflow state only after confirmation.
 
 ### Empty, loading, error, and success states
@@ -91,7 +100,7 @@ App
 - Export success: concise download confirmation; export failure: retry without losing review.
 - Copy feedback: “Message copied” after clipboard success; provide fallback selection when clipboard is unavailable.
 
-## 6. API contract — proposed, subject to implementation
+## 6. API contract — proposed for M-03, not current implementation
 `POST /api/extract`
 
 Request:
@@ -104,11 +113,11 @@ Request:
 
 Response: see `examples/extraction_response.json`. The year in the example date is **unconfirmed** because the original message omitted it. Validate all structured responses with Pydantic and reject malformed model output rather than repairing by inventing facts.
 
-`GET /api/catalogue`: returns fictional example catalogue entries; see `examples/sample_catalogue.json`.
+M-02 initially exposes local sourced catalogue/profile data through a stable read interface. A later `GET /api/catalogue` can expose equivalent validated data. The existing `examples/sample_catalogue.json` remains a fictional fixture for sample extraction. Extend schemas in an approved proposal to include confirmed products, pricing provenance and explicit clarification relevance; AI must not supply authoritative rates/totals.
 
 Keep provider credentials on the server. No customer data logging by default. If live AI is unavailable, clearly label deterministic sample mode; never misrepresent it as a live extraction.
 
-## 7. CSV export schema
+## 7. Secondary CSV export schema (implemented M-01 baseline)
 Recommended columns in order:
 `enquiry_id,event_date,event_date_confirmed,suburb,venue_address,guest_count,surface_type,delivery_date,collection_date,raw_item_text,category,variant,quantity,unit,sku,match_status,notes,unresolved_fields,reviewed`
 
@@ -118,6 +127,14 @@ Recommended columns in order:
 - Quote fields per CSV rules; escape embedded commas, quotes and newlines; prefix potentially dangerous formula-leading values (`=`, `+`, `-`, `@`, including after whitespace) before spreadsheet export.
 - UTF-8; test with spreadsheet applications commonly used by clients.
 
+### Planned quotation/pricing output (M-02)
+
+Catalogue records need internal product ID, optional verified supplier SKU, name/variant/dimensions, units, source URL/date/version and rate/charging basis/inclusions. Keep public reference rates separate from configurable demo/business policy assumptions. Do not blend suppliers' rates or impersonate BK.
+
+Use deterministic integer-minor-unit calculations for reviewed rates, quantities, chargeable units, service charges, discounts and tax modes. Possession dates are not automatically paid days. Preserve product-specific inclusions and manual override reasons; unknown fees are pending, not free. Keep booking payments and refundable security separate from rental charges. Do not invent BK tax, period, deposit, expiry or delivery policy.
+
+The planned PDF includes business/customer identity, reference/revision/date/validity, relevant hire details, priced lines, charges/discounts/tax/totals, notes and completeness status. Verify long descriptions and multi-page output. Current reviewed state, PDF and secondary data export must agree; relevant edits invalidate review. Native Excel, software-specific integration, online acceptance, invoices and automatic sending are outside current scope. Choose/pin the PDF library only after proposal approval.
+
 ## 8. Accessibility and responsive quality
 - Keyboard access to every editable field, action and disclosure.
 - Labels for controls; visible focus rings; semantic table headers on desktop.
@@ -126,14 +143,15 @@ Recommended columns in order:
 - At 320px wide, avoid horizontal page overflow; table may scroll internally.
 - Test desktop 1440px, tablet 834px, mobile 390px and 320px.
 
-## 9. Build order (local IDE)
-**Phase A — UI with deterministic fixtures:** layout, responsive behavior, editable fields, review confirmation, clarification editing/copy, CSV export. No live AI.
+## 9. Delivery order (local IDE)
 
-**Phase B — extraction API:** FastAPI/Pydantic, structured extraction, normalization, retry/error handling, explicit reference date.
+**M-01 — Local enquiry workflow:** Complete developer acceptance of the existing fictional sample, correction, clarification and safe CSV flow.
 
-**Phase C — catalogue matching:** small fictional local catalogue, suggestions and ambiguity flags; no live stock or prices.
+**M-02 — Catalogue/pricing/quotation draft:** Source approximately 20–30 BK reference products, confirm matching, implement deterministic pricing/profile settings and reviewed PDF/secondary data output. Verify the complete workflow and consistency across outputs using fictional cases.
 
-**Phase D — sales demo:** synthetic enquiry scenarios, 60–90-second screen recording, targeted outreach; measure replies and paid discussions, not unverified time savings.
+**M-03 — Live extraction:** Add the approved FastAPI/Pydantic/AI adapter against the defined model, with server-side secrets, reference-date handling and recoverable invalid-output paths. AI suggests facts/matches; application code owns commercial calculations.
+
+**M-04 — Integrated demonstration readiness:** Regression, responsive/keyboard, security and output accuracy checks, with a documented walkthrough and known limitations.
 
 ## 10. Acceptance scenarios
 - Given the sample enquiry, detect **50 Tiffany chairs**, **5 round tables**, and **one tent request with unknown size/quantity**, with suburb Fourways and grass surface.
@@ -145,11 +163,13 @@ Recommended columns in order:
 - Test CSV values containing `=SUM(1,1)`, commas, quotes and multiline text.
 - A narrow mobile screen must preserve the full paste → extract → review → clarification → export workflow.
 
-## 11. Out of scope / commercial boundaries
-No WhatsApp API, automated messaging, real stock availability, final quotes/prices, payments, delivery routing, PDF quotes, logins, database, multi-tenant SaaS, CRM or Google Sheets synchronization. The implementation price range discussed earlier is **not validated**. Do not add features until a real buyer justifies them.
+Planned M-02 acceptance additionally covers catalogue ambiguity, price provenance, units/rounding/tax/inclusions/overrides, unknown-versus-zero charges, review invalidation, and PDF/data consistency including all paginated items. No unpriced item may silently contribute a zero to a complete quotation.
+
+## 11. Out of scope
+No WhatsApp API/automated sending, real-time stock/price-feed synchronization, payments, invoices, booking/reservation management, routing, logins, database/CRM, multi-tenant SaaS, subscriptions or live Sheets integration. Reviewed sourced pricing and quotation-draft PDF are now planned M-02 work; official business issuing/deployment and particular downstream integrations require separate scope.
 
 ## 12. Open implementation decisions
-- Select AI provider/model only after basic UI works; optimize for low operating cost.
-- Choose client-side vs server CSV generation based on tested escaping and security.
-- Choose a licensed event image and font pair.
-- Validate brand/trademark/domain availability before commercial launch.
+- Approve M-02 catalogue subset/snapshot, matching, profile assumptions, pricing/completeness rules, PDF library/layout and tests before coding. No specific numeric fallback business policy is approved.
+- Retain approved browser-generated CSV for current M-01. Select quotation generation architecture in M-02's proposal; any migration must preserve security/correctness coverage.
+- Retain the approved original local event photo/system fonts; any replacement needs a proposal.
+- Agree M-03 provider/model/budget, validation/context schemas and API/security controls. Validate brand/domain and obtain appropriate business authorization before any commercial launch.
