@@ -13,10 +13,10 @@
 
 - **Last VERIFIED:** SQ-005 — developer accepted the implementation after visual review on 2026-11-29. Phase 0 remains complete.
 - **Current state:** SQ-005 is VERIFIED and merged into `main`; its task branch has been deleted locally and remotely. The accepted layout has no demo badge, square outer panel corners, a curved inner photo edge and a 160px desktop photo. The existing skip link is unchanged.
-- **Current deliverable:** M-01 — READY FOR DEVELOPER TESTING on `m-01-local-workflow`, with enquiry terminology, relevant clarification and five-item compact review. Developer acceptance is pending.
+- **Current deliverable:** M-01 — READY FOR DEVELOPER TESTING, committed and integrated into `main`, with enquiry terminology, relevant clarification and five-item compact review. Developer acceptance is pending.
 - **Next action:** Complete developer acceptance of M-01. Then agree the detailed M-02 catalogue/pricing/PDF proposal before coding. M-02 is planned, not implementation-authorized.
 - **Dependency status:** Full audit on 2026-11-30 reports zero findings after adding pinned Playwright 1.65.1. Existing package versions are unchanged; all three lint-dependency compatibility tests pass.
-- **Commit:** SQ-004 implementation: `22ea52b`; acceptance/workflow documentation: `672d31b`; SQ-005: `d26bad0`; milestone plan: `bad8cf2` (all merged/pushed to `main`). M-01 commit: Pending authorization.
+- **Commit:** SQ-004 implementation: `22ea52b`; acceptance/workflow documentation: `672d31b`; SQ-005: `d26bad0`; milestone plan: `bad8cf2`. M-01 implementation and product documentation: `c65ce04`, integrated into `main`.
 
 Reuse existing verification evidence unless an implementation change or unresolved concern requires rechecking.
 
@@ -273,7 +273,7 @@ Keep progress records proportional to the task. Minor changes do not require len
 | 2026-11-29 | SQ-004 | VERIFIED | Semantic styling tokens, system fonts, wordmark and keyboard focus. Lint, type, component/tooling tests and audit passed. Implementation `22ea52b`; acceptance/workflow documentation `672d31b`. |
 | 2026-11-29 | SQ-005 | VERIFIED | Header, hero and local event photo; square outer panel and curved 160px photo. Lint, type checks and 3 component tests passed. Commit `d26bad0`; merged into main. |
 | 2026-11-29 | Milestone plan | Complete | Consolidated delivery milestones. Documentation checks passed. Commit `bad8cf2`. |
-| 2026-11-30 | M-01 | READY FOR DEVELOPER TESTING | Local sample extraction, editable enquiry/items, relevant clarification, compact review, safe CSV and reset. Verification below; acceptance and commit pending. |
+| 2026-11-30 | M-01 | READY FOR DEVELOPER TESTING | Local sample extraction, editable enquiry/items, relevant clarification, compact review, safe CSV and reset. Commit `c65ce04`, integrated into main; developer acceptance pending. Verification below. |
 
 ### M-01 implementation and verification
 
